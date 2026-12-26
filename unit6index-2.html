@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab THPT QG - U6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--text:#172033;--mute:#64708a;--line:#dde2ee;--acc:#4f46e5;--acc-soft:#eceafe;--ok:#15803d;--ok-soft:#dcfce7;--bad:#c62828;--bad-soft:#fee2e2;--star:#e09b00}
+[data-theme=dark]{--bg:#0f1320;--card:#181e2f;--text:#e8ebf5;--mute:#96a0bb;--line:#2c3449;--acc:#8b85ff;--acc-soft:#27264a;--ok:#4ade80;--ok-soft:#12351f;--bad:#f87171;--bad-soft:#3d1a1d;--star:#fbbf24}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 13px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc)}
+button:disabled{cursor:default;opacity:.85}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+[data-theme=dark] button.on{color:#10132a}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1140px;margin:auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{font-size:1.1rem;margin:0 auto 0 0}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+main{max-width:1140px;margin:auto;padding:16px}
+.quiz{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
+.panel,.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+aside{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;display:flex;flex-direction:column;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.stat{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.8rem;color:var(--mute)}
+.stat b{display:block;font-size:1.25rem;color:var(--text)}
+.track{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
+.track i{display:block;height:100%;background:var(--acc)}
+.primary{width:100%;background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+[data-theme=dark] .primary{color:#10132a}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600}
+details ul{padding-left:18px;font-size:.85rem;margin:6px 0}
+.tools{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+input[type=text],input[type=search]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.q{margin-bottom:12px}
+.q .meta{font-size:.8rem;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.q p{margin:8px 0 12px;font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.opts button{text-align:left;overflow-wrap:anywhere}
+.opts button.sel{border-color:var(--acc);background:var(--acc-soft)}
+button.ok,.opts button.ok{border-color:var(--ok);background:var(--ok-soft)}
+button.bad,.opts button.bad{border-color:var(--bad);background:var(--bad-soft)}
+.exp{border-left:3px solid var(--acc);background:var(--acc-soft);padding:8px 12px;border-radius:0 8px 8px 0;margin-bottom:10px;font-size:.9rem}
+.starred{color:var(--star)}
+.game{max-width:760px;margin:auto}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.match div{display:flex;flex-direction:column;gap:8px}
+.match button{min-height:56px}
+.big{font-size:1.35rem;font-weight:700;margin:14px 0 4px}
+.mute{color:var(--mute);font-size:.9rem}
+#msg{min-height:1.6em;font-weight:600;margin:10px 0}
+@media(max-width:760px){.quiz{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}h1{width:100%}nav button{padding:6px 10px;font-size:.85rem}.opts{gap:6px}.opts button{padding:8px;font-size:.88rem}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>Vocab THPT QG - U6</h1>
+  <nav>
+    <button data-view="quiz">Trắc nghiệm</button>
+    <button data-view="match">Nối từ với nghĩa</button>
+    <button data-view="type">Gõ từ vựng</button>
+    <button id="theme">Giao diện tối</button>
+    <button id="reset">Xóa tiến độ</button>
+  </nav>
+</div></header>
+<main>
+  <section id="quiz" class="quiz">
+    <aside>
+      <div class="panel">
+        <div class="seg"><button data-mode="practice">Ôn tập</button><button data-mode="exam">Thi thử</button></div>
+        <div id="stats"></div>
+        <button class="primary" id="submit">Nộp bài &amp; Chấm điểm</button>
+        <button id="retake" style="width:100%;margin-top:8px">Thi lại phần này</button>
+      </div>
+      <div class="panel"><b>Sổ tay cấu trúc</b><div id="formulas"></div></div>
+    </aside>
+    <div>
+      <div class="tools">
+        <input type="search" id="search" placeholder="Tìm số câu (vd: 25, B12) hoặc từ khóa" aria-label="Tìm câu hỏi">
+        <div class="row"><select id="chapter" aria-label="Chọn phần"></select></div>
+        <div class="row" id="filters"></div>
+        <div class="panel row"><span><span class="starred">★</span> Câu gắn sao:</span>
+          <button id="clearStar">Xóa tiến độ câu sao</button>
+          <button id="unstar">Bỏ sao câu đã đúng</button></div>
+      </div>
+      <div id="list"></div>
+    </div>
+  </section>
+  <section id="match" class="game panel" hidden></section>
+  <section id="type" class="game panel" hidden></section>
+</main>
+
+<script>
+/* ===== DỮ LIỆU: thêm câu hỏi / từ mới tại đây (answer: 0=A, 1=B, 2=C, 3=D) ===== */
+const QUESTIONS = [
+  {"id": "A1", "chapter": "A. Từ vựng", "number": 1, "question": "Từ nào có nghĩa là \"chính xác\" (adj)?", "options": ["traditional", "ready-made", "accurate", "available"], "answer": 2, "explanation": "accurate (adj) /ˈækjərət/: chính xác."},
+  {"id": "A2", "chapter": "A. Từ vựng", "number": 2, "question": "Từ nào ĐỒNG NGHĨA với \"activate\"?", "options": ["perform", "engage", "trigger", "respond"], "answer": 2, "explanation": "activate (v) /ˈæktɪveɪt/: kích hoạt, khởi động. Đồng nghĩa: trigger."},
+  {"id": "A3", "chapter": "A. Từ vựng", "number": 3, "question": "Từ nào ĐỒNG NGHĨA với \"advanced\"?", "options": ["effective", "ready-made", "potential", "sophisticated"], "answer": 3, "explanation": "advanced (adj) /ədˈvɑːnst/: tiên tiến, trình độ cao. Đồng nghĩa: sophisticated."},
+  {"id": "A4", "chapter": "A. Từ vựng", "number": 4, "question": "Từ nào ĐỒNG NGHĨA với \"analyse\"?", "options": ["offer", "qualify", "elucidate", "scrutinise"], "answer": 3, "explanation": "analyse (v) /ˈænəlaɪz/: phân tích. Đồng nghĩa: scrutinise."},
+  {"id": "A5", "chapter": "A. Từ vựng", "number": 5, "question": "Từ nào có nghĩa là \"xin lỗi\" (v)?", "options": ["apologise", "connect", "recognise", "impact"], "answer": 0, "explanation": "apologise (v) /əˈpɒlədʒaɪz/: xin lỗi."},
+  {"id": "A6", "chapter": "A. Từ vựng", "number": 6, "question": "\"appear\" (v) có nghĩa là gì?", "options": ["diễn đạt, bày tỏ", "xuất hiện", "kết nối", "xin lỗi"], "answer": 1, "explanation": "appear (v) /əˈpɪər/: xuất hiện."},
+  {"id": "A7", "chapter": "A. Từ vựng", "number": 7, "question": "Từ nào có nghĩa là \"sự ứng dụng, áp dụng; đơn xin\" (n)?", "options": ["application", "recognition", "battery", "identity"], "answer": 0, "explanation": "application (n) /ˌæplɪˈkeɪʃən/: sự ứng dụng, áp dụng; đơn xin."},
+  {"id": "A8", "chapter": "A. Từ vựng", "number": 8, "question": "Từ nào ĐỒNG NGHĨA với \"artificial\"?", "options": ["capable", "available", "synthetic", "traditional"], "answer": 2, "explanation": "artificial (adj) /ˌɑːtɪˈfɪʃəl/: nhân tạo. Đồng nghĩa: synthetic."},
+  {"id": "A9", "chapter": "A. Từ vựng", "number": 9, "question": "Từ nào có nghĩa là \"giao nhiệm vụ\" (v)?", "options": ["interrupt", "express", "assign", "predict"], "answer": 2, "explanation": "assign (v) /əˈsaɪn/: giao nhiệm vụ."},
+  {"id": "A10", "chapter": "A. Từ vựng", "number": 10, "question": "\"assist\" (v) có nghĩa là gì?", "options": ["kích hoạt, khởi động", "nâng cấp; sự nâng cấp", "hỗ trợ", "chức năng; hoạt động, vận hành"], "answer": 2, "explanation": "assist (v) /əˈsɪst/: hỗ trợ."},
+  {"id": "A11", "chapter": "A. Từ vựng", "number": 11, "question": "Từ nào có nghĩa là \"sự chú ý\" (n)?", "options": ["attention", "potential", "platform", "recognition"], "answer": 0, "explanation": "attention (n) /əˈtenʃən/: sự chú ý."},
+  {"id": "A12", "chapter": "A. Từ vựng", "number": 12, "question": "\"available\" (adj) có nghĩa là gì?", "options": ["có tính phản biện; quan trọng", "con người; thuộc con người", "từ xa, xa xôi", "có sẵn"], "answer": 3, "explanation": "available (adj) /əˈveɪləbəl/: có sẵn."},
+  {"id": "A13", "chapter": "A. Từ vựng", "number": 13, "question": "Từ nào có nghĩa là \"pin\" (n)?", "options": ["data", "transport", "battery", "software"], "answer": 2, "explanation": "battery (n) /ˈbætəri/: pin."},
+  {"id": "A14", "chapter": "A. Từ vựng", "number": 14, "question": "\"capable\" (adj) có nghĩa là gì?", "options": ["có khả năng", "được cá nhân hóa", "thành thạo", "nhân tạo"], "answer": 0, "explanation": "capable (adj) /ˈkeɪpəbəl/: có khả năng."},
+  {"id": "A15", "chapter": "A. Từ vựng", "number": 15, "question": "Từ nào có nghĩa là \"chương trình trò chuyện tự động\" (n)?", "options": ["chatbot", "function", "species", "danger"], "answer": 0, "explanation": "chatbot (n) /ˈtʃætbɒt/: chương trình trò chuyện tự động."},
+  {"id": "A16", "chapter": "A. Từ vựng", "number": 16, "question": "Từ nào ĐỒNG NGHĨA với \"clarify\"?", "options": ["vacuum", "scrutinise", "delve into", "elucidate"], "answer": 3, "explanation": "clarify (v) /ˈklærɪfaɪ/: làm rõ. Đồng nghĩa: elucidate."},
+  {"id": "A17", "chapter": "A. Từ vựng", "number": 17, "question": "Từ nào có nghĩa là \"khái niệm, ý tưởng\" (n)?", "options": ["concept", "function", "transport", "impact"], "answer": 0, "explanation": "concept (n) /ˈkɒnsept/: khái niệm, ý tưởng."},
+  {"id": "A18", "chapter": "A. Từ vựng", "number": 18, "question": "\"connect\" (v) có nghĩa là gì?", "options": ["kết nối", "gây ra, kích thích", "kích thích, khuyến khích", "cải thiện"], "answer": 0, "explanation": "connect (v) /kəˈnekt/: kết nối."},
+  {"id": "A19", "chapter": "A. Từ vựng", "number": 19, "question": "Từ nào có nghĩa là \"điều khiển, kiểm soát; sự kiểm soát\" (n/v)?", "options": ["control", "chatbot", "impact", "qualify"], "answer": 0, "explanation": "control (n/v) /kənˈtrəʊl/: điều khiển, kiểm soát; sự kiểm soát."},
+  {"id": "A20", "chapter": "A. Từ vựng", "number": 20, "question": "\"critical\" (adj) có nghĩa là gì?", "options": ["trực quan, thuộc thị giác", "có tính phản biện; quan trọng", "giống con người", "thành thạo"], "answer": 1, "explanation": "critical (adj) /ˈkrɪtɪkəl/: có tính phản biện; quan trọng."},
+  {"id": "A21", "chapter": "A. Từ vựng", "number": 21, "question": "Từ nào có nghĩa là \"sự nguy hiểm\" (n)?", "options": ["milestone", "danger", "scientist", "portfolio"], "answer": 1, "explanation": "danger (n) /ˈdeɪndʒər/: sự nguy hiểm."},
+  {"id": "A22", "chapter": "A. Từ vựng", "number": 22, "question": "\"data\" (n) có nghĩa là gì?", "options": ["cung cấp, đưa ra; lời đề nghị", "sự ứng dụng, áp dụng; đơn xin", "vận chuyển; phương tiện giao thông", "dữ liệu"], "answer": 3, "explanation": "data (n) /ˈdeɪtə/: dữ liệu."},
+  {"id": "A23", "chapter": "A. Từ vựng", "number": 23, "question": "Từ nào có nghĩa là \"cơ sở dữ liệu\" (n)?", "options": ["data", "recognition", "value", "database"], "answer": 3, "explanation": "database (n) /ˈdeɪtəbeɪs/: cơ sở dữ liệu."},
+  {"id": "A24", "chapter": "A. Từ vựng", "number": 24, "question": "\"depend\" (v) có nghĩa là gì?", "options": ["kích hoạt, khởi động", "cải thiện", "phụ thuộc", "đủ điều kiện"], "answer": 2, "explanation": "depend (v) /dɪˈpend/: phụ thuộc."},
+  {"id": "A25", "chapter": "A. Từ vựng", "number": 25, "question": "Từ nào có nghĩa là \"thuộc kỹ thuật số\" (adj)?", "options": ["facial", "instant", "digital", "available"], "answer": 2, "explanation": "digital (adj) /ˈdɪdʒɪtəl/: thuộc kỹ thuật số."},
+  {"id": "A26", "chapter": "A. Từ vựng", "number": 26, "question": "\"effective\" (adj) có nghĩa là gì?", "options": ["ảo", "có khả năng", "giống con người", "hiệu quả"], "answer": 3, "explanation": "effective (adj) /ɪˈfektɪv/: hiệu quả."},
+  {"id": "A27", "chapter": "A. Từ vựng", "number": 27, "question": "Từ nào có nghĩa là \"thu hút; tham gia\" (v)?", "options": ["clarify", "engage", "apologise", "respond"], "answer": 1, "explanation": "engage (v) /ɪnˈɡeɪdʒ/: thu hút; tham gia."},
+  {"id": "A28", "chapter": "A. Từ vựng", "number": 28, "question": "\"engineer\" (n) có nghĩa là gì?", "options": ["kỹ sư", "điều khiển, kiểm soát; sự kiểm soát", "cơ sở dữ liệu", "sự chú ý"], "answer": 0, "explanation": "engineer (n) /ˌendʒɪˈnɪər/: kỹ sư."},
+  {"id": "A29", "chapter": "A. Từ vựng", "number": 29, "question": "Từ nào có nghĩa là \"môi trường\" (n)?", "options": ["value", "attention", "environment", "transport"], "answer": 2, "explanation": "environment (n) /ɪnˈvaɪrənmənt/: môi trường."},
+  {"id": "A30", "chapter": "A. Từ vựng", "number": 30, "question": "\"evolution\" (n) có nghĩa là gì?", "options": ["chân không; hút bụi", "sự tiến hóa, phát triển", "vận chuyển; phương tiện giao thông", "cột mốc quan trọng"], "answer": 1, "explanation": "evolution (n) /ˌiːvəˈluːʃən/: sự tiến hóa, phát triển."},
+  {"id": "A31", "chapter": "A. Từ vựng", "number": 31, "question": "Từ nào có nghĩa là \"trưng bày, thể hiện\" (v)?", "options": ["apologise", "interact", "perform", "exhibit"], "answer": 3, "explanation": "exhibit (v) /ɪɡˈzɪbɪt/: trưng bày, thể hiện."},
+  {"id": "A32", "chapter": "A. Từ vựng", "number": 32, "question": "Từ nào ĐỒNG NGHĨA với \"explore\"?", "options": ["respond", "delve into", "enhance", "qualify"], "answer": 1, "explanation": "explore (v) /ɪkˈsplɔːr/: khám phá. Đồng nghĩa: delve into."},
+  {"id": "A33", "chapter": "A. Từ vựng", "number": 33, "question": "Từ nào có nghĩa là \"diễn đạt, bày tỏ\" (v)?", "options": ["assist", "vacuum", "imitate", "express"], "answer": 3, "explanation": "express (v) /ɪkˈspres/: diễn đạt, bày tỏ."},
+  {"id": "A34", "chapter": "A. Từ vựng", "number": 34, "question": "\"facial\" (adj) có nghĩa là gì?", "options": ["giống con người", "tiên tiến, trình độ cao", "tức thời", "thuộc khuôn mặt"], "answer": 3, "explanation": "facial (adj) /ˈfeɪʃəl/: thuộc khuôn mặt."},
+  {"id": "A35", "chapter": "A. Từ vựng", "number": 35, "question": "Từ nào có nghĩa là \"phản hồi\" (n)?", "options": ["concept", "feedback", "potential", "technology"], "answer": 1, "explanation": "feedback (n) /ˈfiːdbæk/: phản hồi."},
+  {"id": "A36", "chapter": "A. Từ vựng", "number": 36, "question": "\"function\" (n/v) có nghĩa là gì?", "options": ["chức năng; hoạt động, vận hành", "phản hồi", "duy trì, bảo trì", "pin"], "answer": 0, "explanation": "function (n/v) /ˈfʌŋkʃən/: chức năng; hoạt động, vận hành."},
+  {"id": "A37", "chapter": "A. Từ vựng", "number": 37, "question": "Từ nào có nghĩa là \"cử chỉ, điệu bộ\" (n)?", "options": ["concept", "database", "programme", "gesture"], "answer": 3, "explanation": "gesture (n) /ˈdʒestʃər/: cử chỉ, điệu bộ."},
+  {"id": "A38", "chapter": "A. Từ vựng", "number": 38, "question": "\"hands-on\" (adj) có nghĩa là gì?", "options": ["có tính phản biện; quan trọng", "con người; thuộc con người", "thực hành, thực tế", "có khả năng"], "answer": 2, "explanation": "hands-on (adj) /ˌhændz ˈɒn/: thực hành, thực tế."},
+  {"id": "A39", "chapter": "A. Từ vựng", "number": 39, "question": "Từ nào có nghĩa là \"con người; thuộc con người\" (n/adj)?", "options": ["programme", "human", "traditional", "technology"], "answer": 1, "explanation": "human (n/adj) /ˈhjuːmən/: con người; thuộc con người."},
+  {"id": "A40", "chapter": "A. Từ vựng", "number": 40, "question": "\"human-like\" (adj) có nghĩa là gì?", "options": ["thuộc rô-bốt", "con người; thuộc con người", "hiệu quả", "giống con người"], "answer": 3, "explanation": "human-like (adj) /ˈhjuːmən laɪk/: giống con người."},
+  {"id": "A41", "chapter": "A. Từ vựng", "number": 41, "question": "Từ nào có nghĩa là \"danh tính\" (n)?", "options": ["portfolio", "feedback", "identity", "scientist"], "answer": 2, "explanation": "identity (n) /aɪˈdentəti/: danh tính."},
+  {"id": "A42", "chapter": "A. Từ vựng", "number": 42, "question": "\"imagine\" (v) có nghĩa là gì?", "options": ["tưởng tượng", "điều khiển, kiểm soát; sự kiểm soát", "giá trị; coi trọng", "nâng cấp; sự nâng cấp"], "answer": 0, "explanation": "imagine (v) /ɪˈmædʒɪn/: tưởng tượng."},
+  {"id": "A43", "chapter": "A. Từ vựng", "number": 43, "question": "Từ nào ĐỒNG NGHĨA với \"imitate\"?", "options": ["depend", "emulate", "exhibit", "enhance"], "answer": 1, "explanation": "imitate (v) /ˈɪmɪteɪt/: bắt chước, mô phỏng. Đồng nghĩa: emulate."},
+  {"id": "A44", "chapter": "A. Từ vựng", "number": 44, "question": "\"impact\" (n/v) có nghĩa là gì?", "options": ["sự ứng dụng, áp dụng; đơn xin", "diễn đạt, bày tỏ", "xuất hiện", "ảnh hưởng; tác động"], "answer": 3, "explanation": "impact (n/v) /ˈɪmpækt/: ảnh hưởng; tác động."},
+  {"id": "A45", "chapter": "A. Từ vựng", "number": 45, "question": "Từ nào ĐỒNG NGHĨA với \"improve\"?", "options": ["vacuum", "appear", "connect", "enhance"], "answer": 3, "explanation": "improve (v) /ɪmˈpruːv/: cải thiện. Đồng nghĩa: enhance."},
+  {"id": "A46", "chapter": "A. Từ vựng", "number": 46, "question": "\"instant\" (adj) có nghĩa là gì?", "options": ["tiên tiến, trình độ cao", "tức thời", "trực quan, thuộc thị giác", "ảo"], "answer": 1, "explanation": "instant (adj) /ˈɪnstənt/: tức thời."},
+  {"id": "A47", "chapter": "A. Từ vựng", "number": 47, "question": "Từ nào có nghĩa là \"tương tác\" (v)?", "options": ["improve", "respond", "assist", "interact"], "answer": 3, "explanation": "interact (v) /ˌɪntəˈrækt/: tương tác."},
+  {"id": "A48", "chapter": "A. Từ vựng", "number": 48, "question": "\"interrupt\" (v) có nghĩa là gì?", "options": ["thu hút; tham gia", "kết nối", "nhận ra, nhận diện", "ngắt lời, làm gián đoạn"], "answer": 3, "explanation": "interrupt (v) /ˌɪntəˈrʌpt/: ngắt lời, làm gián đoạn."},
+  {"id": "A49", "chapter": "A. Từ vựng", "number": 49, "question": "Từ nào có nghĩa là \"duy trì, bảo trì\" (v)?", "options": ["maintain", "qualify", "appear", "analyse"], "answer": 0, "explanation": "maintain (v) /meɪnˈteɪn/: duy trì, bảo trì."},
+  {"id": "A50", "chapter": "A. Từ vựng", "number": 50, "question": "Từ nào ĐỒNG NGHĨA với \"milestone\"?", "options": ["gesture", "landmark", "function", "feedback"], "answer": 1, "explanation": "milestone (n) /ˈmaɪlstəʊn/: cột mốc quan trọng. Đồng nghĩa: landmark."},
+  {"id": "A51", "chapter": "A. Từ vựng", "number": 51, "question": "Từ nào có nghĩa là \"cung cấp, đưa ra; lời đề nghị\" (n/v)?", "options": ["database", "offer", "respond", "improve"], "answer": 1, "explanation": "offer (n/v) /ˈɒfər/: cung cấp, đưa ra; lời đề nghị."},
+  {"id": "A52", "chapter": "A. Từ vựng", "number": 52, "question": "\"operate\" (v) có nghĩa là gì?", "options": ["dự đoán", "kết nối", "vận hành", "xin lỗi"], "answer": 2, "explanation": "operate (v) /ˈɒpəreɪt/: vận hành."},
+  {"id": "A53", "chapter": "A. Từ vựng", "number": 53, "question": "Từ nào có nghĩa là \"thực hiện, trình diễn\" (v)?", "options": ["maintain", "appear", "perform", "qualify"], "answer": 2, "explanation": "perform (v) /pəˈfɔːm/: thực hiện, trình diễn."},
+  {"id": "A54", "chapter": "A. Từ vựng", "number": 54, "question": "Từ nào ĐỒNG NGHĨA với \"personalised\"?", "options": ["human", "accurate", "tailored", "synthetic"], "answer": 2, "explanation": "personalised (adj) /ˈpɜːsənəlaɪzd/: được cá nhân hóa. Đồng nghĩa: tailored."},
+  {"id": "A55", "chapter": "A. Từ vựng", "number": 55, "question": "Từ nào có nghĩa là \"nền tảng (công nghệ)\" (n)?", "options": ["impact", "control", "platform", "identity"], "answer": 2, "explanation": "platform (n) /ˈplætfɔːm/: nền tảng (công nghệ)."},
+  {"id": "A56", "chapter": "A. Từ vựng", "number": 56, "question": "\"portfolio\" (n) có nghĩa là gì?", "options": ["hồ sơ năng lực; tập hồ sơ cá nhân", "loài", "sự tiến hóa, phát triển", "con người; thuộc con người"], "answer": 0, "explanation": "portfolio (n) /pɔːtˈfəʊliəʊ/: hồ sơ năng lực; tập hồ sơ cá nhân."},
+  {"id": "A57", "chapter": "A. Từ vựng", "number": 57, "question": "Từ nào có nghĩa là \"tiềm năng; khả năng tiềm tàng\" (adj/n)?", "options": ["potential", "platform", "programme", "robotic"], "answer": 0, "explanation": "potential (adj/n) /pəˈtenʃəl/: tiềm năng; khả năng tiềm tàng."},
+  {"id": "A58", "chapter": "A. Từ vựng", "number": 58, "question": "Từ nào ĐỒNG NGHĨA với \"predict\"?", "options": ["interact", "anticipate", "apologise", "control"], "answer": 1, "explanation": "predict (v) /prɪˈdɪkt/: dự đoán. Đồng nghĩa: anticipate."},
+  {"id": "A59", "chapter": "A. Từ vựng", "number": 59, "question": "Từ nào ĐỒNG NGHĨA với \"proficient\"?", "options": ["critical", "available", "traditional", "adept"], "answer": 3, "explanation": "proficient (adj) /prəˈfɪʃənt/: thành thạo. Đồng nghĩa: adept."},
+  {"id": "A60", "chapter": "A. Từ vựng", "number": 60, "question": "\"programme\" (n/v) có nghĩa là gì?", "options": ["lập trình; chương trình", "chương trình trò chuyện tự động", "sự chú ý", "cột mốc quan trọng"], "answer": 0, "explanation": "programme (n/v) /ˈprəʊɡræm/: lập trình; chương trình."},
+  {"id": "A61", "chapter": "A. Từ vựng", "number": 61, "question": "Từ nào có nghĩa là \"gây ra, kích thích\" (v)?", "options": ["provoke", "respond", "value", "vacuum"], "answer": 0, "explanation": "provoke (v) /prəˈvəʊk/: gây ra, kích thích."},
+  {"id": "A62", "chapter": "A. Từ vựng", "number": 62, "question": "\"qualify\" (v) có nghĩa là gì?", "options": ["đủ điều kiện", "kích hoạt, khởi động", "phụ thuộc", "đề xuất, giới thiệu"], "answer": 0, "explanation": "qualify (v) /ˈkwɒlɪfaɪ/: đủ điều kiện."},
+  {"id": "A63", "chapter": "A. Từ vựng", "number": 63, "question": "Từ nào có nghĩa là \"làm sẵn, có sẵn\" (adj)?", "options": ["ready-made", "human-like", "human", "critical"], "answer": 0, "explanation": "ready-made (adj) /ˌredi ˈmeɪd/: làm sẵn, có sẵn."},
+  {"id": "A64", "chapter": "A. Từ vựng", "number": 64, "question": "Từ nào ĐỒNG NGHĨA với \"recognise\"?", "options": ["trigger", "interact", "discern", "function"], "answer": 2, "explanation": "recognise (v) /ˈrekəɡnaɪz/: nhận ra, nhận diện. Đồng nghĩa: discern."},
+  {"id": "A65", "chapter": "A. Từ vựng", "number": 65, "question": "Từ nào có nghĩa là \"sự nhận diện, nhận dạng\" (n)?", "options": ["control", "recognition", "gesture", "feedback"], "answer": 1, "explanation": "recognition (n) /ˌrekəɡˈnɪʃən/: sự nhận diện, nhận dạng."},
+  {"id": "A66", "chapter": "A. Từ vựng", "number": 66, "question": "\"recommend\" (v) có nghĩa là gì?", "options": ["đề xuất, giới thiệu", "nâng cấp; sự nâng cấp", "phụ thuộc", "xuất hiện"], "answer": 0, "explanation": "recommend (v) /ˌrekəˈmend/: đề xuất, giới thiệu."},
+  {"id": "A67", "chapter": "A. Từ vựng", "number": 67, "question": "Từ nào có nghĩa là \"từ xa, xa xôi\" (adj)?", "options": ["instant", "facial", "traditional", "remote"], "answer": 3, "explanation": "remote (adj) /rɪˈməʊt/: từ xa, xa xôi."},
+  {"id": "A68", "chapter": "A. Từ vựng", "number": 68, "question": "\"respond\" (v) có nghĩa là gì?", "options": ["xin lỗi", "phụ thuộc", "kết nối", "phản hồi, đáp lại"], "answer": 3, "explanation": "respond (v) /rɪˈspɒnd/: phản hồi, đáp lại."},
+  {"id": "A69", "chapter": "A. Từ vựng", "number": 69, "question": "Từ nào có nghĩa là \"thuộc rô-bốt\" (adj)?", "options": ["digital", "robotic", "artificial", "available"], "answer": 1, "explanation": "robotic (adj) /rəʊˈbɒtɪk/: thuộc rô-bốt."},
+  {"id": "A70", "chapter": "A. Từ vựng", "number": 70, "question": "\"scientist\" (n) có nghĩa là gì?", "options": ["nhà khoa học", "sự tiến hóa, phát triển", "cử chỉ, điệu bộ", "con người; thuộc con người"], "answer": 0, "explanation": "scientist (n) /ˈsaɪəntɪst/: nhà khoa học."},
+  {"id": "A71", "chapter": "A. Từ vựng", "number": 71, "question": "Từ nào có nghĩa là \"phần mềm\" (n)?", "options": ["software", "upgrade", "database", "data"], "answer": 0, "explanation": "software (n) /ˈsɒftweər/: phần mềm."},
+  {"id": "A72", "chapter": "A. Từ vựng", "number": 72, "question": "\"species\" (n) có nghĩa là gì?", "options": ["hồ sơ năng lực; tập hồ sơ cá nhân", "danh tính", "kỹ sư", "loài"], "answer": 3, "explanation": "species (n) /ˈspiːʃiːz/: loài."},
+  {"id": "A73", "chapter": "A. Từ vựng", "number": 73, "question": "Từ nào có nghĩa là \"kích thích, khuyến khích\" (v)?", "options": ["analyse", "stimulate", "appear", "respond"], "answer": 1, "explanation": "stimulate (v) /ˈstɪmjəleɪt/: kích thích, khuyến khích."},
+  {"id": "A74", "chapter": "A. Từ vựng", "number": 74, "question": "\"technology\" (n) có nghĩa là gì?", "options": ["công nghệ", "sự ứng dụng, áp dụng; đơn xin", "ảnh hưởng; tác động", "sự nguy hiểm"], "answer": 0, "explanation": "technology (n) /tekˈnɒlədʒi/: công nghệ."},
+  {"id": "A75", "chapter": "A. Từ vựng", "number": 75, "question": "Từ nào có nghĩa là \"truyền thống\" (adj)?", "options": ["traditional", "human-like", "capable", "available"], "answer": 0, "explanation": "traditional (adj) /trəˈdɪʃənəl/: truyền thống."},
+  {"id": "A76", "chapter": "A. Từ vựng", "number": 76, "question": "\"transport\" (n/v) có nghĩa là gì?", "options": ["đủ điều kiện", "đề xuất, giới thiệu", "phản hồi", "vận chuyển; phương tiện giao thông"], "answer": 3, "explanation": "transport (n/v) /ˈtrænspɔːt/: vận chuyển; phương tiện giao thông."},
+  {"id": "A77", "chapter": "A. Từ vựng", "number": 77, "question": "Từ nào có nghĩa là \"nâng cấp; sự nâng cấp\" (n/v)?", "options": ["human", "assist", "explore", "upgrade"], "answer": 3, "explanation": "upgrade (n/v) /ˌʌpˈɡreɪd/: nâng cấp; sự nâng cấp."},
+  {"id": "A78", "chapter": "A. Từ vựng", "number": 78, "question": "\"vacuum\" (n/v) có nghĩa là gì?", "options": ["sự ứng dụng, áp dụng; đơn xin", "tưởng tượng", "cơ sở dữ liệu", "chân không; hút bụi"], "answer": 3, "explanation": "vacuum (n/v) /ˈvækjuːm/: chân không; hút bụi."},
+  {"id": "A79", "chapter": "A. Từ vựng", "number": 79, "question": "Từ nào có nghĩa là \"giá trị; coi trọng\" (n/v)?", "options": ["value", "interact", "stimulate", "recommend"], "answer": 0, "explanation": "value (n/v) /ˈvæljuː/: giá trị; coi trọng."},
+  {"id": "A80", "chapter": "A. Từ vựng", "number": 80, "question": "\"virtual\" (adj) có nghĩa là gì?", "options": ["ảo", "thuộc khuôn mặt", "giống con người", "từ xa, xa xôi"], "answer": 0, "explanation": "virtual (adj) /ˈvɜːtʃuəl/: ảo."},
+  {"id": "A81", "chapter": "A. Từ vựng", "number": 81, "question": "Từ nào có nghĩa là \"trực quan, thuộc thị giác\" (adj)?", "options": ["advanced", "visual", "remote", "potential"], "answer": 1, "explanation": "visual (adj) /ˈvɪʒuəl/: trực quan, thuộc thị giác."},
+  {"id": "B1", "chapter": "B. Cụm từ & Cấu trúc", "number": 1, "question": "Cụm nào có nghĩa là \"trí tuệ nhân tạo\"?", "options": ["technological platform", "voice command", "artificial intelligence (AI)", "speech recognition"], "answer": 2, "explanation": "artificial intelligence (AI) (np): trí tuệ nhân tạo."},
+  {"id": "B2", "chapter": "B. Cụm từ & Cấu trúc", "number": 2, "question": "\"critical thinking\" có nghĩa là gì?", "options": ["học tập được cá nhân hóa", "kinh nghiệm thực hành", "tư duy phản biện", "trí tuệ nhân tạo"], "answer": 2, "explanation": "critical thinking (np): tư duy phản biện."},
+  {"id": "B3", "chapter": "B. Cụm từ & Cấu trúc", "number": 3, "question": "Cụm nào có nghĩa là \"hồ sơ năng lực số\"?", "options": ["digital portfolio", "human-like behaviour", "voice command", "artificial intelligence (AI)"], "answer": 0, "explanation": "digital portfolio (np): hồ sơ năng lực số."},
+  {"id": "B4", "chapter": "B. Cụm từ & Cấu trúc", "number": 4, "question": "\"facial recognition\" có nghĩa là gì?", "options": ["thực tế ảo", "kinh nghiệm thực hành", "hồ sơ năng lực số", "nhận diện khuôn mặt"], "answer": 3, "explanation": "facial recognition (np): nhận diện khuôn mặt."},
+  {"id": "B5", "chapter": "B. Cụm từ & Cấu trúc", "number": 5, "question": "Cụm nào có nghĩa là \"kinh nghiệm thực hành\"?", "options": ["digital portfolio", "hands-on experience", "personalised learning", "vacuum cleaner"], "answer": 1, "explanation": "hands-on experience (np): kinh nghiệm thực hành."},
+  {"id": "B6", "chapter": "B. Cụm từ & Cấu trúc", "number": 6, "question": "\"human-like behaviour\" có nghĩa là gì?", "options": ["nhận diện giọng nói", "nền tảng công nghệ", "hành vi giống con người", "nghiên cứu khoa học"], "answer": 2, "explanation": "human-like behaviour (np): hành vi giống con người."},
+  {"id": "B7", "chapter": "B. Cụm từ & Cấu trúc", "number": 7, "question": "Cụm nào có nghĩa là \"học tập được cá nhân hóa\"?", "options": ["personalised learning", "vacuum cleaner", "artificial intelligence (AI)", "scientific research"], "answer": 0, "explanation": "personalised learning (np): học tập được cá nhân hóa."},
+  {"id": "B8", "chapter": "B. Cụm từ & Cấu trúc", "number": 8, "question": "\"scientific research\" có nghĩa là gì?", "options": ["trợ lý ảo", "nhận diện khuôn mặt", "kinh nghiệm thực hành", "nghiên cứu khoa học"], "answer": 3, "explanation": "scientific research (np): nghiên cứu khoa học."},
+  {"id": "B9", "chapter": "B. Cụm từ & Cấu trúc", "number": 9, "question": "Cụm nào có nghĩa là \"nhận diện giọng nói\"?", "options": ["speech recognition", "virtual assistant", "technological platform", "hands-on experience"], "answer": 0, "explanation": "speech recognition (np): nhận diện giọng nói."},
+  {"id": "B10", "chapter": "B. Cụm từ & Cấu trúc", "number": 10, "question": "\"technological platform\" có nghĩa là gì?", "options": ["thực tế ảo", "nền tảng công nghệ", "hành vi giống con người", "tư duy phản biện"], "answer": 1, "explanation": "technological platform (np): nền tảng công nghệ."},
+  {"id": "B11", "chapter": "B. Cụm từ & Cấu trúc", "number": 11, "question": "Cụm nào có nghĩa là \"máy hút bụi\"?", "options": ["hands-on experience", "vacuum cleaner", "virtual assistant", "artificial intelligence (AI)"], "answer": 1, "explanation": "vacuum cleaner (np): máy hút bụi."},
+  {"id": "B12", "chapter": "B. Cụm từ & Cấu trúc", "number": 12, "question": "\"virtual assistant\" có nghĩa là gì?", "options": ["lệnh bằng giọng nói, khẩu lệnh", "máy hút bụi", "tư duy phản biện", "trợ lý ảo"], "answer": 3, "explanation": "virtual assistant (np): trợ lý ảo."},
+  {"id": "B13", "chapter": "B. Cụm từ & Cấu trúc", "number": 13, "question": "Cụm nào có nghĩa là \"thực tế ảo\"?", "options": ["digital portfolio", "virtual reality", "speech recognition", "critical thinking"], "answer": 1, "explanation": "virtual reality (np): thực tế ảo."},
+  {"id": "B14", "chapter": "B. Cụm từ & Cấu trúc", "number": 14, "question": "\"voice command\" có nghĩa là gì?", "options": ["lệnh bằng giọng nói, khẩu lệnh", "trợ lý ảo", "tư duy phản biện", "kinh nghiệm thực hành"], "answer": 0, "explanation": "voice command (np): lệnh bằng giọng nói, khẩu lệnh."},
+  {"id": "B15", "chapter": "B. Cụm từ & Cấu trúc", "number": 15, "question": "AI systems can ______ data much faster than humans.", "options": ["apologise", "depend", "appear", "analyse"], "answer": 3, "explanation": "Cấu trúc: analyse data/information (v-n): phân tích dữ liệu/thông tin. → Đáp án: analyse."},
+  {"id": "B16", "chapter": "B. Cụm từ & Cấu trúc", "number": 16, "question": "The chatbot can answer questions ______ the school timetable.", "options": ["about", "into", "for", "to"], "answer": 0, "explanation": "Cấu trúc: answer questions about sth (v-n): trả lời câu hỏi về cái gì. → Đáp án: about."},
+  {"id": "B17", "chapter": "B. Cụm từ & Cấu trúc", "number": 17, "question": "The app collects data ______ its users to improve the service.", "options": ["with", "from", "of", "at"], "answer": 1, "explanation": "Cấu trúc: collect data from sb/sth (v-n): thu thập dữ liệu từ ai/cái gì. → Đáp án: from."},
+  {"id": "B18", "chapter": "B. Cụm từ & Cấu trúc", "number": 18, "question": "Technology allows students to ______ new opportunities.", "options": ["imitate", "interrupt", "apologise", "explore"], "answer": 3, "explanation": "Cấu trúc: explore new opportunities (v-n): khám phá cơ hội mới. → Đáp án: explore."},
+  {"id": "B19", "chapter": "B. Cụm từ & Cấu trúc", "number": 19, "question": "The software gives instant feedback ______ your pronunciation.", "options": ["at", "from", "on", "to"], "answer": 2, "explanation": "Cấu trúc: give feedback on sth (v-n): đưa ra phản hồi về cái gì. → Đáp án: on."},
+  {"id": "B20", "chapter": "B. Cụm từ & Cấu trúc", "number": 20, "question": "AI has a huge impact ______ education.", "options": ["to", "in", "with", "on"], "answer": 3, "explanation": "Cấu trúc: have an impact on sth (v-n): có ảnh hưởng tới cái gì. → Đáp án: on."},
+  {"id": "B21", "chapter": "B. Cụm từ & Cấu trúc", "number": 21, "question": "This robot ______ a milestone in the history of AI.", "options": ["takes", "marks", "does", "makes"], "answer": 1, "explanation": "Cấu trúc: mark a milestone in sth (v-n): đánh dấu một cột mốc trong cái gì. → Đáp án: marks."},
+  {"id": "B22", "chapter": "B. Cụm từ & Cấu trúc", "number": 22, "question": "Virtual assistants ______ an important role in our daily lives.", "options": ["give", "make", "do", "play"], "answer": 3, "explanation": "Cấu trúc: play an important role in sth (v-n): đóng vai trò quan trọng trong cái gì. → Đáp án: play."},
+  {"id": "B23", "chapter": "B. Cụm từ & Cấu trúc", "number": 23, "question": "You should ______ your software to get the latest features.", "options": ["assign", "express", "upgrade", "apologise"], "answer": 2, "explanation": "Cấu trúc: upgrade software/system (v-n): nâng cấp phần mềm/hệ thống. → Đáp án: upgrade."},
+  {"id": "B24", "chapter": "B. Cụm từ & Cấu trúc", "number": 24, "question": "Many people are becoming dependent ______ smartphones.", "options": ["of", "in", "on", "from"], "answer": 2, "explanation": "Cấu trúc: become dependent on sth (v-adj): trở nên phụ thuộc vào cái gì. → Đáp án: on."},
+  {"id": "B25", "chapter": "B. Cụm từ & Cấu trúc", "number": 25, "question": "Interactive games keep students ______ in the lesson.", "options": ["engage", "engagement", "engaged", "engaging"], "answer": 2, "explanation": "Cấu trúc: keep sb engaged in sth (v-adj): khiến ai hứng thú/tham gia vào việc gì. → Đáp án: engaged."},
+  {"id": "B26", "chapter": "B. Cụm từ & Cấu trúc", "number": 26, "question": "Scientists are carrying ______ research on human-like robots.", "options": ["out", "on", "up", "off"], "answer": 0, "explanation": "Cấu trúc: carry out sth (vp): thực hiện cái gì. → Đáp án: out."},
+  {"id": "B27", "chapter": "B. Cụm từ & Cấu trúc", "number": 27, "question": "I want to find ______ more about virtual reality.", "options": ["out", "up", "off", "in"], "answer": 0, "explanation": "Cấu trúc: find out about sth (vp): tìm hiểu về cái gì. → Đáp án: out."},
+  {"id": "B28", "chapter": "B. Cụm từ & Cấu trúc", "number": 28, "question": "You need a password to log ______ to your account.", "options": ["in", "off", "out", "up"], "answer": 0, "explanation": "Cấu trúc: log in to sth (vp): đăng nhập vào cái gì. → Đáp án: in."},
+  {"id": "B29", "chapter": "B. Cụm từ & Cấu trúc", "number": 29, "question": "It only takes five minutes to set ______ the new device.", "options": ["in", "off", "up", "over"], "answer": 2, "explanation": "Cấu trúc: set up sth / set sth up (vp): thiết lập, cài đặt cái gì. → Đáp án: up."},
+  {"id": "B30", "chapter": "B. Cụm từ & Cấu trúc", "number": 30, "question": "Please turn ______ your phone during the exam.", "options": ["on", "up", "into", "off"], "answer": 3, "explanation": "Cấu trúc: turn off sth / turn sth off (vp): tắt cái gì đi. → Đáp án: off."},
+  {"id": "B31", "chapter": "B. Cụm từ & Cấu trúc", "number": 31, "question": "It's dark in here. Can you ask the assistant to turn ______ the lights?", "options": ["out", "off", "on", "down"], "answer": 2, "explanation": "Cấu trúc: turn on sth / turn sth on (vp): bật cái gì lên. → Đáp án: on."},
+  {"id": "B32", "chapter": "B. Cụm từ & Cấu trúc", "number": 32, "question": "The chatbot apologised ______ giving the wrong answer.", "options": ["for", "about", "of", "with"], "answer": 0, "explanation": "Cấu trúc: apologise for sth / V-ing (v-prep): xin lỗi vì điều gì/vì đã làm gì. → Đáp án: for."},
+  {"id": "B33", "chapter": "B. Cụm từ & Cấu trúc", "number": 33, "question": "She is going to apply ______ a job as an AI engineer.", "options": ["on", "for", "with", "to"], "answer": 1, "explanation": "Cấu trúc: apply for sth (v-prep): nộp đơn xin cái gì. → Đáp án: for."},
+  {"id": "B34", "chapter": "B. Cụm từ & Cấu trúc", "number": 34, "question": "Students can benefit ______ personalised learning.", "options": ["for", "with", "of", "from"], "answer": 3, "explanation": "Cấu trúc: benefit from sth (v-prep): hưởng lợi từ cái gì. → Đáp án: from."},
+  {"id": "B35", "chapter": "B. Cụm từ & Cấu trúc", "number": 35, "question": "The teacher commented ______ my digital portfolio.", "options": ["at", "on", "to", "for"], "answer": 1, "explanation": "Cấu trúc: comment on sth (v-prep): bình luận/nhận xét về cái gì. → Đáp án: on."},
+  {"id": "B36", "chapter": "B. Cụm từ & Cấu trúc", "number": 36, "question": "The accuracy of AI depends ______ the quality of its data.", "options": ["in", "from", "of", "on"], "answer": 3, "explanation": "Cấu trúc: depend on sb/sth (v-prep): phụ thuộc vào ai/cái gì. → Đáp án: on."},
+  {"id": "B37", "chapter": "B. Cụm từ & Cấu trúc", "number": 37, "question": "Users can interact ______ the robot using voice commands.", "options": ["with", "to", "at", "for"], "answer": 0, "explanation": "Cấu trúc: interact with sb/sth (v-prep): tương tác với ai/cái gì. → Đáp án: with."},
+  {"id": "B38", "chapter": "B. Cụm từ & Cấu trúc", "number": 38, "question": "The robot can react ______ human gestures.", "options": ["to", "for", "with", "at"], "answer": 0, "explanation": "Cấu trúc: react to sth (v-prep): phản ứng với cái gì. → Đáp án: to."},
+  {"id": "B39", "chapter": "B. Cụm từ & Cấu trúc", "number": 39, "question": "Virtual assistants respond ______ voice commands.", "options": ["to", "with", "of", "for"], "answer": 0, "explanation": "Cấu trúc: respond to sth (v-prep): phản hồi/đáp lại cái gì. → Đáp án: to."},
+  {"id": "B40", "chapter": "B. Cụm từ & Cấu trúc", "number": 40, "question": "Many workers worry ______ losing their jobs to robots.", "options": ["to", "with", "of", "about"], "answer": 3, "explanation": "Cấu trúc: worry about sth (v-prep): lo lắng về cái gì. → Đáp án: about."},
+  {"id": "B41", "chapter": "B. Cụm từ & Cấu trúc", "number": 41, "question": "The company upgraded the app ______ response to users' feedback.", "options": ["in", "by", "on", "at"], "answer": 0, "explanation": "Cấu trúc: in response to sth (phrase): để đáp lại điều gì. → Đáp án: in."},
+  {"id": "B42", "chapter": "B. Cụm từ & Cấu trúc", "number": 42, "question": "I asked the virtual assistant ______ an alarm.", "options": ["set", "to setting", "to set", "setting"], "answer": 2, "explanation": "Cấu trúc: ask sb to do sth (structure): yêu cầu ai làm gì. → Đáp án: to set."},
+  {"id": "B43", "chapter": "B. Cụm từ & Cấu trúc", "number": 43, "question": "The recommendations are based ______ your search history.", "options": ["on", "at", "of", "in"], "answer": 0, "explanation": "Cấu trúc: be based on sth (structure): dựa trên cái gì. → Đáp án: on."},
+  {"id": "B44", "chapter": "B. Cụm từ & Cấu trúc", "number": 44, "question": "This robot is capable of ______ human faces.", "options": ["to recognise", "recognising", "recognise", "recognised"], "answer": 1, "explanation": "Cấu trúc: be capable of V-ing (structure): có khả năng làm gì. → Đáp án: recognising."},
+  {"id": "B45", "chapter": "B. Cụm từ & Cấu trúc", "number": 45, "question": "All the devices are connected ______ the Internet.", "options": ["to", "of", "at", "for"], "answer": 0, "explanation": "Cấu trúc: be connected to sth (structure): được kết nối với cái gì. → Đáp án: to."},
+  {"id": "B46", "chapter": "B. Cụm từ & Cấu trúc", "number": 46, "question": "The program is designed ______ students with their homework.", "options": ["helping", "help", "for help", "to help"], "answer": 3, "explanation": "Cấu trúc: be designed to do sth (structure): được thiết kế để làm gì. → Đáp án: to help."},
+  {"id": "B47", "chapter": "B. Cụm từ & Cấu trúc", "number": 47, "question": "Modern chatbots are powered ______ artificial intelligence.", "options": ["on", "by", "of", "from"], "answer": 1, "explanation": "Cấu trúc: be powered by sth (structure): được vận hành/hỗ trợ bởi cái gì. → Đáp án: by."},
+  {"id": "B48", "chapter": "B. Cụm từ & Cấu trúc", "number": 48, "question": "Facial recognition is used for ______ people.", "options": ["identified", "identify", "to identify", "identifying"], "answer": 3, "explanation": "Cấu trúc: be used to do sth = be used for V-ing (structure): được dùng để làm gì. → Đáp án: identifying."},
+  {"id": "B49", "chapter": "B. Cụm từ & Cấu trúc", "number": 49, "question": "The app engages children ______ learning activities.", "options": ["on", "to", "in", "at"], "answer": 2, "explanation": "Cấu trúc: engage sb in sth (structure): thu hút ai vào việc gì. → Đáp án: in."},
+  {"id": "B50", "chapter": "B. Cụm từ & Cấu trúc", "number": 50, "question": "Could you explain this concept ______ me?", "options": ["for", "to", "with", "at"], "answer": 1, "explanation": "Cấu trúc: explain sth to sb (structure): giải thích cái gì cho ai. → Đáp án: to."},
+  {"id": "B51", "chapter": "B. Cụm từ & Cấu trúc", "number": 51, "question": "AI tutors can help you ______ your homework.", "options": ["for", "with", "at", "to"], "answer": 1, "explanation": "Cấu trúc: help sb with sth (structure): giúp ai với việc gì. → Đáp án: with."},
+  {"id": "B52", "chapter": "B. Cụm từ & Cấu trúc", "number": 52, "question": "Technology makes it easier for people ______ from home.", "options": ["work", "worked", "working", "to work"], "answer": 3, "explanation": "Cấu trúc: make it easier for sb to do sth (structure): khiến việc gì dễ hơn cho ai. → Đáp án: to work."},
+  {"id": "B53", "chapter": "B. Cụm từ & Cấu trúc", "number": 53, "question": "Smart devices make our lives more ______.", "options": ["convenient", "conveniently", "conveniences", "convenience"], "answer": 0, "explanation": "Cấu trúc: make sb/sth + adj (structure): khiến ai/cái gì trở nên như thế nào. → Đáp án: convenient."},
+  {"id": "B54", "chapter": "B. Cụm từ & Cấu trúc", "number": 54, "question": "The platform offers free courses ______ students.", "options": ["at", "to", "with", "of"], "answer": 1, "explanation": "Cấu trúc: offer sth to sb (structure): cung cấp/đưa ra cái gì cho ai. → Đáp án: to."},
+  {"id": "B55", "chapter": "B. Cụm từ & Cấu trúc", "number": 55, "question": "Engineers programmed the robot ______ the floor.", "options": ["to clean", "cleaned", "cleaning", "clean"], "answer": 0, "explanation": "Cấu trúc: programme sth to do sth (structure): lập trình cái gì để làm gì. → Đáp án: to clean."},
+  {"id": "B56", "chapter": "B. Cụm từ & Cấu trúc", "number": 56, "question": "The system provides learners ______ instant feedback.", "options": ["with", "to", "of", "for"], "answer": 0, "explanation": "Cấu trúc: provide sb with sth = provide sth for sb (structure): cung cấp cho ai cái gì. → Đáp án: with."},
+  {"id": "B57", "chapter": "B. Cụm từ & Cấu trúc", "number": 57, "question": "The machine can sort rubbish ______ different groups.", "options": ["to", "on", "with", "into"], "answer": 3, "explanation": "Cấu trúc: sort sth into sth (structure): phân loại cái gì thành cái gì. → Đáp án: into."},
+  {"id": "B58", "chapter": "B. Cụm từ & Cấu trúc", "number": 58, "question": "Virtual tutors support students ______ their studies.", "options": ["to", "at", "of", "in"], "answer": 3, "explanation": "Cấu trúc: support sb in/with sth (structure): hỗ trợ ai trong/về việc gì. → Đáp án: in."},
+  {"id": "B59", "chapter": "B. Cụm từ & Cấu trúc", "number": 59, "question": "Please upload your project ______ the school website.", "options": ["from", "onto", "of", "at"], "answer": 1, "explanation": "Cấu trúc: upload sth onto/to sth (structure): tải cái gì lên nền tảng nào. → Đáp án: onto."},
+  {"id": "C60", "chapter": "C. Word formation", "number": 60, "question": "The new translation app can convert speech into text very ______.", "options": ["accurately", "accuracy", "accurate", "inaccurate"], "answer": 0, "explanation": "Họ từ: accurate (adj): chính xác; accuracy (n): sự chính xác; accurately (adv): một cách chính xác. → Đáp án: accurately."},
+  {"id": "C61", "chapter": "C. Word formation", "number": 61, "question": "You can ______ the virtual assistant by saying its name.", "options": ["active", "activation", "activate", "actively"], "answer": 2, "explanation": "Họ từ: activate (v): kích hoạt; activation (n): sự kích hoạt; active (adj): đang hoạt động; chủ động; inactive (adj): không hoạt động. → Đáp án: activate."},
+  {"id": "C62", "chapter": "C. Word formation", "number": 62, "question": "Recent ______ in AI have changed the way we study.", "options": ["advanced", "advancedly", "advancements", "advancing"], "answer": 2, "explanation": "Họ từ: advance (n/v): sự tiến bộ; tiến bộ; advanced (adj): tiên tiến; advancement (n): sự tiến bộ, phát triển. → Đáp án: advancements."},
+  {"id": "C63", "chapter": "C. Word formation", "number": 63, "question": "A detailed ______ of the data showed that the model was wrong.", "options": ["analytically", "analytical", "analysis", "analyse"], "answer": 2, "explanation": "Họ từ: analyse (v): phân tích; analysis (n): sự phân tích; analytical (adj): có tính phân tích. → Đáp án: analysis."},
+  {"id": "C64", "chapter": "C. Word formation", "number": 64, "question": "The company sent an ______ for the error in its software.", "options": ["apologetically", "apology", "apologise", "apologetic"], "answer": 1, "explanation": "Họ từ: apologise (v): xin lỗi; apology (n): lời xin lỗi; apologetic (adj): có vẻ hối lỗi. → Đáp án: apology."},
+  {"id": "C65", "chapter": "C. Word formation", "number": 65, "question": "The robot's human-like ______ surprised many visitors.", "options": ["appearance", "appearing", "appear", "disappear"], "answer": 0, "explanation": "Họ từ: appear (v): xuất hiện; appearance (n): ngoại hình; sự xuất hiện; disappear (v): biến mất. → Đáp án: appearance."},
+  {"id": "C66", "chapter": "C. Word formation", "number": 66, "question": "All ______ for the engineering job must have programming skills.", "options": ["applicants", "applicable", "applies", "applications"], "answer": 0, "explanation": "Họ từ: apply (v): áp dụng; nộp đơn; application (n): sự ứng dụng; đơn xin; applicant (n): người nộp đơn; applicable (adj): có thể áp dụng được. → Đáp án: applicants."},
+  {"id": "C67", "chapter": "C. Word formation", "number": 67, "question": "Our teacher gave us a group ______ about chatbots.", "options": ["assigns", "assignment", "assigned", "assign"], "answer": 1, "explanation": "Họ từ: assign (v): giao nhiệm vụ; assignment (n): bài tập, nhiệm vụ được giao. → Đáp án: assignment."},
+  {"id": "C68", "chapter": "C. Word formation", "number": 68, "question": "Many students use AI tools for ______ with their homework.", "options": ["assistant", "assisting", "assistance", "assist"], "answer": 2, "explanation": "Họ từ: assist (v): hỗ trợ; assistant (n): trợ lý; assistance (n): sự hỗ trợ. → Đáp án: assistance."},
+  {"id": "C69", "chapter": "C. Word formation", "number": 69, "question": "The students listened ______ to the scientist's talk.", "options": ["attend", "attentive", "attention", "attentively"], "answer": 3, "explanation": "Họ từ: attention (n): sự chú ý; attentive (adj): chăm chú; attentively (adv): một cách chăm chú. → Đáp án: attentively."},
+  {"id": "C70", "chapter": "C. Word formation", "number": 70, "question": "The ______ of online courses makes learning more flexible.", "options": ["available", "unavailable", "availably", "availability"], "answer": 3, "explanation": "Họ từ: available (adj): có sẵn; availability (n): sự có sẵn. → Đáp án: availability."},
+  {"id": "C71", "chapter": "C. Word formation", "number": 71, "question": "Robots now have the ______ to perform complex tasks.", "options": ["capable", "capably", "incapable", "capability"], "answer": 3, "explanation": "Họ từ: capable (adj): có khả năng; capability (n): khả năng, năng lực; incapable (adj): không có khả năng. → Đáp án: capability."},
+  {"id": "C72", "chapter": "C. Word formation", "number": 72, "question": "Could you ask the speaker for ______ on that point?", "options": ["clearly", "clarify", "clear", "clarification"], "answer": 3, "explanation": "Họ từ: clarify (v): làm rõ; clarification (n): sự làm rõ; clear (adj): rõ ràng. → Đáp án: clarification."},
+  {"id": "C73", "chapter": "C. Word formation", "number": 73, "question": "The course helps learners gain a ______ understanding of AI.", "options": ["concept", "conceptual", "conceptualise", "conceptually"], "answer": 1, "explanation": "Họ từ: concept (n): khái niệm; conceptual (adj): thuộc khái niệm. → Đáp án: conceptual."},
+  {"id": "C74", "chapter": "C. Word formation", "number": 74, "question": "A stable Internet ______ is needed for this smart device.", "options": ["connect", "connected", "connection", "connective"], "answer": 2, "explanation": "Họ từ: connect (v): kết nối; connection (n): sự kết nối; connected (adj): được kết nối; disconnected (adj): bị ngắt kết nối. → Đáp án: connection."},
+  {"id": "C75", "chapter": "C. Word formation", "number": 75, "question": "The drone flew away because it was ______: nobody was steering it.", "options": ["controlled", "uncontrolled", "control", "controller"], "answer": 1, "explanation": "Họ từ: control (n/v): điều khiển; sự kiểm soát; controller (n): bộ điều khiển; controlled (adj): được kiểm soát; uncontrolled (adj): không được kiểm soát. → Đáp án: uncontrolled."},
+  {"id": "C76", "chapter": "C. Word formation", "number": 76, "question": "Students should learn to think ______ about information from chatbots.", "options": ["critical", "criticism", "critically", "criticise"], "answer": 2, "explanation": "Họ từ: critical (adj): phản biện; quan trọng; critically (adv): theo cách phản biện. → Đáp án: critically."},
+  {"id": "C77", "chapter": "C. Word formation", "number": 77, "question": "Some people think that powerful AI could ______ humanity.", "options": ["dangerous", "endangered", "danger", "endanger"], "answer": 3, "explanation": "Họ từ: danger (n): sự nguy hiểm; dangerous (adj): nguy hiểm; endanger (v): gây nguy hiểm; endangered (adj): bị đe dọa. → Đáp án: endanger."},
+  {"id": "C78", "chapter": "C. Word formation", "number": 78, "question": "Heavy ______ on technology may reduce our creativity.", "options": ["depend", "dependence", "dependent", "independent"], "answer": 1, "explanation": "Họ từ: depend (v): phụ thuộc; dependence (n): sự phụ thuộc; dependent (adj): phụ thuộc; independent (adj): độc lập; independence (n): sự độc lập. → Đáp án: dependence."},
+  {"id": "C79", "chapter": "C. Word formation", "number": 79, "question": "The library plans to ______ all its old books so people can read them online.", "options": ["digitise", "digitalisation", "digital", "digit"], "answer": 0, "explanation": "Họ từ: digital (adj): thuộc kỹ thuật số; digit (n): chữ số; digitise (v): số hóa; digitalisation (n): sự số hóa. → Đáp án: digitise."},
+  {"id": "C80", "chapter": "C. Word formation", "number": 80, "question": "Scientists are testing the ______ of the new learning app.", "options": ["effectively", "effective", "effectiveness", "affect"], "answer": 2, "explanation": "Họ từ: effective (adj): hiệu quả; effectively (adv): một cách hiệu quả; effectiveness (n): tính hiệu quả. → Đáp án: effectiveness."},
+  {"id": "C81", "chapter": "C. Word formation", "number": 81, "question": "Virtual reality makes lessons more ______ for students.", "options": ["engagement", "engage", "engaging", "engaged"], "answer": 2, "explanation": "Họ từ: engage (v): thu hút; tham gia; engagement (n): sự tham gia; sự hứng thú; engaged (adj): đang tham gia; có hứng thú; engaging (adj): cuốn hút. → Đáp án: engaging."},
+  {"id": "C82", "chapter": "C. Word formation", "number": 82, "question": "Scientists use AI to solve ______ problems such as pollution.", "options": ["environmental", "environmentalist", "environment", "environmentally"], "answer": 0, "explanation": "Họ từ: environment (n): môi trường; environmental (adj): thuộc môi trường; environmentally (adv): về mặt môi trường. → Đáp án: environmental."},
+  {"id": "C83", "chapter": "C. Word formation", "number": 83, "question": "The ______ of computers has been extremely fast.", "options": ["evolve", "evolution", "evolutionary", "evolved"], "answer": 1, "explanation": "Họ từ: evolve (v): tiến hóa, phát triển; evolution (n): sự tiến hóa; evolutionary (adj): thuộc sự tiến hóa. → Đáp án: evolution."},
+  {"id": "C84", "chapter": "C. Word formation", "number": 84, "question": "We visited a robot ______ at the science museum last week.", "options": ["exhibit", "exhibitor", "exhibition", "exhibited"], "answer": 2, "explanation": "Họ từ: exhibit (v): trưng bày, thể hiện; exhibition (n): cuộc triển lãm. → Đáp án: exhibition."},
+  {"id": "C85", "chapter": "C. Word formation", "number": 85, "question": "Space ______ has benefited greatly from intelligent robots.", "options": ["exploratory", "explore", "exploration", "explorer"], "answer": 2, "explanation": "Họ từ: explore (v): khám phá; exploration (n): sự khám phá, thăm dò; explorer (n): nhà thám hiểm; exploratory (adj): mang tính thăm dò. → Đáp án: exploration."},
+  {"id": "C86", "chapter": "C. Word formation", "number": 86, "question": "The robot's ______ face can show joy and sadness.", "options": ["expressively", "express", "expressive", "expression"], "answer": 2, "explanation": "Họ từ: express (v): diễn đạt, bày tỏ; expression (n): biểu cảm; sự diễn đạt; expressive (adj): giàu biểu cảm. → Đáp án: expressive."},
+  {"id": "C87", "chapter": "C. Word formation", "number": 87, "question": "The phone uses ______ recognition to unlock the screen.", "options": ["facial", "face", "facing", "faces"], "answer": 0, "explanation": "Họ từ: face (n): khuôn mặt; facial (adj): thuộc khuôn mặt. → Đáp án: facial."},
+  {"id": "C88", "chapter": "C. Word formation", "number": 88, "question": "The new update adds more ______ to the app.", "options": ["functionality", "functionally", "functional", "function"], "answer": 0, "explanation": "Họ từ: function (n/v): chức năng; hoạt động; functional (adj): thuộc chức năng; hoạt động được; functionally (adv): về mặt chức năng; functionality (n): tính năng. → Đáp án: functionality."},
+  {"id": "C89", "chapter": "C. Word formation", "number": 89, "question": "AI should be developed for the benefit of all ______.", "options": ["humane", "humanity", "human", "human-like"], "answer": 1, "explanation": "Họ từ: human (n/adj): con người; human-like (adj): giống con người; humanity (n): nhân loại; lòng nhân đạo. → Đáp án: humanity."},
+  {"id": "C90", "chapter": "C. Word formation", "number": 90, "question": "You need a photo card for ______ at the exam.", "options": ["identify", "identification", "identical", "identifiable"], "answer": 1, "explanation": "Họ từ: identify (v): nhận dạng, xác định; identity (n): danh tính; identification (n): sự nhận dạng; identifiable (adj): có thể nhận dạng được. → Đáp án: identification."},
+  {"id": "C91", "chapter": "C. Word formation", "number": 91, "question": "Science fiction writers are usually very ______.", "options": ["imaginary", "imaginative", "imagination", "imaginable"], "answer": 1, "explanation": "Họ từ: imagine (v): tưởng tượng; imagination (n): sự tưởng tượng; imaginary (adj): không có thật; imaginative (adj): giàu trí tưởng tượng. → Đáp án: imaginative."},
+  {"id": "C92", "chapter": "C. Word formation", "number": 92, "question": "This robot's movements are a clever ______ of human gestures.", "options": ["imitate", "imitative", "imitatively", "imitation"], "answer": 3, "explanation": "Họ từ: imitate (v): bắt chước, mô phỏng; imitation (n): sự bắt chước; imitative (adj): có tính bắt chước. → Đáp án: imitation."},
+  {"id": "C93", "chapter": "C. Word formation", "number": 93, "question": "The invention of the Internet was highly ______.", "options": ["impactful", "impacted", "impacting", "impact"], "answer": 0, "explanation": "Họ từ: impact (n/v): ảnh hưởng; tác động; impactful (adj): có tác động lớn. → Đáp án: impactful."},
+  {"id": "C94", "chapter": "C. Word formation", "number": 94, "question": "There has been a great ______ in speech recognition technology.", "options": ["improve", "improvement", "improved", "improvable"], "answer": 1, "explanation": "Họ từ: improve (v): cải thiện; improvement (n): sự cải thiện; improved (adj): được cải thiện. → Đáp án: improvement."},
+  {"id": "C95", "chapter": "C. Word formation", "number": 95, "question": "The chatbot replied to my question ______.", "options": ["instantly", "instancy", "instance", "instant"], "answer": 0, "explanation": "Họ từ: instant (adj): tức thời; instantly (adv): ngay lập tức. → Đáp án: instantly."},
+  {"id": "C96", "chapter": "C. Word formation", "number": 96, "question": "Modern robots are becoming more and more ______.", "options": ["intelligence", "intelligible", "intelligently", "intelligent"], "answer": 3, "explanation": "Họ từ: intelligence (n): trí thông minh; intelligent (adj): thông minh. → Đáp án: intelligent."},
+  {"id": "C97", "chapter": "C. Word formation", "number": 97, "question": "The ______ whiteboard allows students to move words around.", "options": ["interaction", "interactive", "interact", "interactively"], "answer": 1, "explanation": "Họ từ: interact (v): tương tác; interaction (n): sự tương tác; interactive (adj): có tính tương tác; interactively (adv): một cách tương tác. → Đáp án: interactive."},
+  {"id": "C98", "chapter": "C. Word formation", "number": 98, "question": "We could finish the online test without any ______.", "options": ["interruptive", "interruption", "interrupt", "interrupted"], "answer": 1, "explanation": "Họ từ: interrupt (v): ngắt lời, làm gián đoạn; interruption (n): sự gián đoạn. → Đáp án: interruption."},
+  {"id": "C99", "chapter": "C. Word formation", "number": 99, "question": "Regular ______ keeps the robots working well.", "options": ["maintain", "maintenance", "maintainable", "maintained"], "answer": 1, "explanation": "Họ từ: maintain (v): duy trì, bảo trì; maintenance (n): sự bảo trì; maintained (adj): được duy trì. → Đáp án: maintenance."},
+  {"id": "C100", "chapter": "C. Word formation", "number": 100, "question": "The company's latest ______ is an AI tutor for high school students.", "options": ["offers", "offer", "offering", "offered"], "answer": 2, "explanation": "Họ từ: offer (n/v): cung cấp; lời đề nghị; offering (n): sản phẩm/dịch vụ được cung cấp. → Đáp án: offering."},
+  {"id": "C101", "chapter": "C. Word formation", "number": 101, "question": "The machine is so simple that the ______ needs little training.", "options": ["operational", "operation", "operator", "operate"], "answer": 2, "explanation": "Họ từ: operate (v): vận hành; operation (n): sự vận hành; operator (n): người vận hành; operational (adj): đang hoạt động. → Đáp án: operator."},
+  {"id": "C102", "chapter": "C. Word formation", "number": 102, "question": "The new processor improves the ______ of the computer.", "options": ["perform", "performing", "performer", "performance"], "answer": 3, "explanation": "Họ từ: perform (v): thực hiện, trình diễn; performance (n): kết quả, hiệu suất; performer (n): người biểu diễn. → Đáp án: performance."},
+  {"id": "C103", "chapter": "C. Word formation", "number": 103, "question": "AI enables the ______ of learning for each student.", "options": ["personalise", "personalisation", "personally", "personal"], "answer": 1, "explanation": "Họ từ: personal (adj): cá nhân, riêng tư; personalise (v): cá nhân hóa; personalisation (n): sự cá nhân hóa; personalised (adj): được cá nhân hóa. → Đáp án: personalisation."},
+  {"id": "C104", "chapter": "C. Word formation", "number": 104, "question": "AI could ______ replace some jobs in the future.", "options": ["potency", "potent", "potentially", "potential"], "answer": 2, "explanation": "Họ từ: potential (adj/n): tiềm năng; potentially (adv): có tiềm năng. → Đáp án: potentially."},
+  {"id": "C105", "chapter": "C. Word formation", "number": 105, "question": "The results of the experiment were completely ______: nobody could have guessed them.", "options": ["predict", "predictable", "prediction", "unpredictable"], "answer": 3, "explanation": "Họ từ: predict (v): dự đoán; prediction (n): sự dự đoán; predictable (adj): có thể dự đoán được; unpredictable (adj): khó đoán. → Đáp án: unpredictable."},
+  {"id": "C106", "chapter": "C. Word formation", "number": 106, "question": "Her ______ in coding impressed the interviewers.", "options": ["profile", "proficient", "proficiency", "proficiently"], "answer": 2, "explanation": "Họ từ: proficient (adj): thành thạo; proficiency (n): sự thành thạo, trình độ. → Đáp án: proficiency."},
+  {"id": "C107", "chapter": "C. Word formation", "number": 107, "question": "He works as a computer ______ for a software company.", "options": ["programme", "programmer", "programming", "programmed"], "answer": 1, "explanation": "Họ từ: programme (n/v): lập trình; chương trình; programmer (n): lập trình viên; programming (n): việc lập trình. → Đáp án: programmer."},
+  {"id": "C108", "chapter": "C. Word formation", "number": 108, "question": "The ______ question started a heated debate about AI.", "options": ["provoke", "provocation", "provocatively", "provocative"], "answer": 3, "explanation": "Họ từ: provoke (v): gây ra, kích thích; provocation (n): sự khiêu khích; provocative (adj): mang tính khiêu khích. → Đáp án: provocative."},
+  {"id": "C109", "chapter": "C. Word formation", "number": 109, "question": "She has the right ______ to work as a data scientist.", "options": ["qualified", "qualifications", "unqualified", "qualify"], "answer": 1, "explanation": "Họ từ: qualify (v): đủ điều kiện; qualification (n): bằng cấp, năng lực; qualified (adj): đủ trình độ; unqualified (adj): không đủ trình độ. → Đáp án: qualifications."},
+  {"id": "C110", "chapter": "C. Word formation", "number": 110, "question": "The company's logo is instantly ______.", "options": ["recognisably", "recognise", "recognisable", "recognition"], "answer": 2, "explanation": "Họ từ: recognise (v): nhận ra, nhận diện; recognition (n): sự nhận diện; recognisable (adj): có thể nhận ra được. → Đáp án: recognisable."},
+  {"id": "C111", "chapter": "C. Word formation", "number": 111, "question": "I bought this app on my friend's ______.", "options": ["recommending", "recommendation", "recommend", "recommended"], "answer": 1, "explanation": "Họ từ: recommend (v): đề xuất, giới thiệu; recommendation (n): lời đề xuất, lời khuyên; recommended (adj): được đề xuất. → Đáp án: recommendation."},
+  {"id": "C112", "chapter": "C. Word formation", "number": 112, "question": "Thanks to technology, many employees can now work ______.", "options": ["remoter", "remoteness", "remotely", "remote"], "answer": 2, "explanation": "Họ từ: remote (adj): từ xa, xa xôi; remotely (adv): từ xa. → Đáp án: remotely."},
+  {"id": "C113", "chapter": "C. Word formation", "number": 113, "question": "The virtual assistant gave a quick ______ to my command.", "options": ["respond", "responsive", "response", "responsively"], "answer": 2, "explanation": "Họ từ: respond (v): phản hồi, đáp lại; response (n): sự phản hồi; responsive (adj): phản ứng nhanh. → Đáp án: response."},
+  {"id": "C114", "chapter": "C. Word formation", "number": 114, "question": "Students who are interested in ______ can join our robot-building club.", "options": ["robotic", "robots'", "robotically", "robotics"], "answer": 3, "explanation": "Họ từ: robot (n): rô-bốt; robotic (adj): thuộc rô-bốt; robotics (n): ngành chế tạo rô-bốt. → Đáp án: robotics."},
+  {"id": "C115", "chapter": "C. Word formation", "number": 115, "question": "The team used ______ methods to test their ideas.", "options": ["scientific", "scientifically", "science", "scientist"], "answer": 0, "explanation": "Họ từ: science (n): khoa học; scientist (n): nhà khoa học; scientific (adj): thuộc khoa học; scientifically (adv): một cách khoa học. → Đáp án: scientific."},
+  {"id": "C116", "chapter": "C. Word formation", "number": 116, "question": "Music can be a powerful ______ for the brain.", "options": ["stimulating", "stimulus", "stimulate", "stimulative"], "answer": 1, "explanation": "Họ từ: stimulate (v): kích thích, khuyến khích; stimulation (n): sự kích thích; stimulus (n): tác nhân kích thích. → Đáp án: stimulus."},
+  {"id": "C117", "chapter": "C. Word formation", "number": 117, "question": "Japan is one of the most ______ advanced countries in the world.", "options": ["technologically", "technology", "technological", "technologist"], "answer": 0, "explanation": "Họ từ: technology (n): công nghệ; technological (adj): thuộc công nghệ; technologically (adv): về mặt công nghệ. → Đáp án: technologically."},
+  {"id": "C118", "chapter": "C. Word formation", "number": 118, "question": "______, students learned mainly from textbooks and teachers.", "options": ["Traditionally", "Traditional", "Traditionalist", "Tradition"], "answer": 0, "explanation": "Họ từ: tradition (n): truyền thống; traditional (adj): truyền thống; traditionally (adv): theo truyền thống. → Đáp án: Traditionally."},
+  {"id": "C119", "chapter": "C. Word formation", "number": 119, "question": "Self-driving cars may change public ______ in the future.", "options": ["transported", "transportation", "transporting", "transportable"], "answer": 1, "explanation": "Họ từ: transport (n/v): vận chuyển; phương tiện giao thông; transportation (n): sự vận chuyển. → Đáp án: transportation."},
+  {"id": "C120", "chapter": "C. Word formation", "number": 120, "question": "The ______ version of the software runs much faster.", "options": ["upgrading", "upgradeability", "upgradable", "upgraded"], "answer": 3, "explanation": "Họ từ: upgrade (n/v): nâng cấp; sự nâng cấp; upgraded (adj): đã được nâng cấp. → Đáp án: upgraded."},
+  {"id": "C121", "chapter": "C. Word formation", "number": 121, "question": "Teachers can use AI to ______ students' progress.", "options": ["evaluate", "value", "valuable", "invaluable"], "answer": 0, "explanation": "Họ từ: value (n/v): giá trị; coi trọng; valuable (adj): có giá trị; invaluable (adj): rất quý giá; evaluate (v): đánh giá. → Đáp án: evaluate."},
+  {"id": "C122", "chapter": "C. Word formation", "number": 122, "question": "The museum is closed, but you can visit it ______ on its website.", "options": ["virtuous", "virtual", "virtue", "virtually"], "answer": 3, "explanation": "Họ từ: virtual (adj): ảo; virtually (adv): gần như; bằng phương thức ảo. → Đáp án: virtually."},
+  {"id": "C123", "chapter": "C. Word formation", "number": 123, "question": "Try to ______ the process before you start programming the robot.", "options": ["visual", "visualise", "visualisation", "visually"], "answer": 1, "explanation": "Họ từ: visual (adj): trực quan; visually (adv): về mặt thị giác; visualise (v): hình dung; visualisation (n): sự trực quan hóa. → Đáp án: visualise."},
+  {"id": "D1", "chapter": "D. Loại từ", "number": 1, "question": "Từ \"predictable\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "predictable /prɪˈdɪktəbəl/: có thể dự đoán được → Tính từ (adj). Dấu hiệu: đuôi -able."},
+  {"id": "D2", "chapter": "D. Loại từ", "number": 2, "question": "Từ \"connection\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "connection /kəˈnekʃən/: sự kết nối → Danh từ (n). Dấu hiệu: đuôi -ion."},
+  {"id": "D3", "chapter": "D. Loại từ", "number": 3, "question": "Từ \"engagement\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "engagement /ɪnˈɡeɪdʒmənt/: sự tham gia; sự hứng thú → Danh từ (n). Dấu hiệu: đuôi -ment."},
+  {"id": "D4", "chapter": "D. Loại từ", "number": 4, "question": "Từ \"recognise\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "recognise /ˈrekəɡnaɪz/: nhận ra, nhận diện → Động từ (v). Dấu hiệu: đuôi -ise."},
+  {"id": "D5", "chapter": "D. Loại từ", "number": 5, "question": "Từ \"availability\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "availability /əˌveɪləˈbɪləti/: sự có sẵn → Danh từ (n). Dấu hiệu: đuôi -ity."},
+  {"id": "D6", "chapter": "D. Loại từ", "number": 6, "question": "Từ \"instantly\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "instantly /ˈɪnstəntli/: ngay lập tức → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D7", "chapter": "D. Loại từ", "number": 7, "question": "Từ \"responsive\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "responsive /rɪˈspɒnsɪv/: phản ứng nhanh → Tính từ (adj). Dấu hiệu: đuôi -ive."},
+  {"id": "D8", "chapter": "D. Loại từ", "number": 8, "question": "Từ \"assignment\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "assignment /əˈsaɪnmənt/: bài tập, nhiệm vụ được giao → Danh từ (n). Dấu hiệu: đuôi -ment."},
+  {"id": "D9", "chapter": "D. Loại từ", "number": 9, "question": "Từ \"analytical\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "analytical /ˌænəˈlɪtɪkəl/: có tính phân tích → Tính từ (adj). Dấu hiệu: đuôi -al."},
+  {"id": "D10", "chapter": "D. Loại từ", "number": 10, "question": "Từ \"expressive\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "expressive /ɪkˈspresɪv/: giàu biểu cảm → Tính từ (adj). Dấu hiệu: đuôi -ive."},
+  {"id": "D11", "chapter": "D. Loại từ", "number": 11, "question": "Từ \"dependent\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "dependent /dɪˈpendənt/: phụ thuộc → Tính từ (adj)."},
+  {"id": "D12", "chapter": "D. Loại từ", "number": 12, "question": "Từ \"apologise\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "apologise /əˈpɒlədʒaɪz/: xin lỗi → Động từ (v). Dấu hiệu: đuôi -ise."},
+  {"id": "D13", "chapter": "D. Loại từ", "number": 13, "question": "Từ \"advancement\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "advancement /ədˈvɑːnsmənt/: sự tiến bộ, phát triển → Danh từ (n). Dấu hiệu: đuôi -ment."},
+  {"id": "D14", "chapter": "D. Loại từ", "number": 14, "question": "Từ \"evaluate\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "evaluate /ɪˈvæljueɪt/: đánh giá → Động từ (v). Dấu hiệu: đuôi -ate."},
+  {"id": "D15", "chapter": "D. Loại từ", "number": 15, "question": "Từ \"identify\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "identify /aɪˈdentɪfaɪ/: nhận dạng, xác định → Động từ (v). Dấu hiệu: đuôi -ify."},
+  {"id": "D16", "chapter": "D. Loại từ", "number": 16, "question": "Từ \"scientifically\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "scientifically /ˌsaɪənˈtɪfɪkəli/: một cách khoa học → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D17", "chapter": "D. Loại từ", "number": 17, "question": "Từ \"interactively\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "interactively /ˌɪntəˈræktɪvli/: một cách tương tác → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D18", "chapter": "D. Loại từ", "number": 18, "question": "Từ \"visualise\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "visualise /ˈvɪʒuəlaɪz/: hình dung → Động từ (v). Dấu hiệu: đuôi -ise."},
+  {"id": "D19", "chapter": "D. Loại từ", "number": 19, "question": "Từ \"clarify\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "clarify /ˈklærɪfaɪ/: làm rõ → Động từ (v). Dấu hiệu: đuôi -ify."},
+  {"id": "D20", "chapter": "D. Loại từ", "number": 20, "question": "Từ \"potentially\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "potentially /pəˈtenʃəli/: có tiềm năng → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D21", "chapter": "D. Loại từ", "number": 21, "question": "Từ \"conceptual\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "conceptual /kənˈseptʃuəl/: thuộc khái niệm → Tính từ (adj). Dấu hiệu: đuôi -al."},
+  {"id": "D22", "chapter": "D. Loại từ", "number": 22, "question": "Từ \"activate\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "activate /ˈæktɪveɪt/: kích hoạt, khởi động → Động từ (v). Dấu hiệu: đuôi -ate."},
+  {"id": "D23", "chapter": "D. Loại từ", "number": 23, "question": "Từ \"technologically\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "technologically /ˌteknəˈlɒdʒɪkəli/: về mặt công nghệ → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D24", "chapter": "D. Loại từ", "number": 24, "question": "Từ \"traditionally\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "traditionally /trəˈdɪʃənəli/: theo truyền thống → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D25", "chapter": "D. Loại từ", "number": 25, "question": "Từ \"technological\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "technological /ˌteknəˈlɒdʒɪkəl/: thuộc công nghệ → Tính từ (adj). Dấu hiệu: đuôi -al."},
+  {"id": "D26", "chapter": "D. Loại từ", "number": 26, "question": "Từ \"personalise\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "personalise /ˈpɜːsənəlaɪz/: cá nhân hóa → Động từ (v). Dấu hiệu: đuôi -ise."},
+  {"id": "D27", "chapter": "D. Loại từ", "number": 27, "question": "Từ \"imitate\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "imitate /ˈɪmɪteɪt/: bắt chước, mô phỏng → Động từ (v). Dấu hiệu: đuôi -ate."},
+  {"id": "D28", "chapter": "D. Loại từ", "number": 28, "question": "Từ \"interact\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "interact /ˌɪntəˈrækt/: tương tác → Động từ (v)."},
+  {"id": "D29", "chapter": "D. Loại từ", "number": 29, "question": "Từ \"functionally\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "functionally /ˈfʌŋkʃənəli/: về mặt chức năng → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D30", "chapter": "D. Loại từ", "number": 30, "question": "Từ \"capable\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "capable /ˈkeɪpəbəl/: có khả năng → Tính từ (adj). Dấu hiệu: đuôi -able."},
+  {"id": "D31", "chapter": "D. Loại từ", "number": 31, "question": "Từ \"imaginative\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "imaginative /ɪˈmædʒɪnətɪv/: giàu trí tưởng tượng → Tính từ (adj). Dấu hiệu: đuôi -ive."},
+  {"id": "D32", "chapter": "D. Loại từ", "number": 32, "question": "Từ \"maintenance\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "maintenance /ˈmeɪntənəns/: sự bảo trì → Danh từ (n). Dấu hiệu: đuôi -ance."},
+  {"id": "D33", "chapter": "D. Loại từ", "number": 33, "question": "Từ \"apologetic\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "apologetic /əˌpɒləˈdʒetɪk/: có vẻ hối lỗi → Tính từ (adj). Dấu hiệu: đuôi -ic."},
+  {"id": "D34", "chapter": "D. Loại từ", "number": 34, "question": "Từ \"remotely\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "remotely /rɪˈməʊtli/: từ xa → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D35", "chapter": "D. Loại từ", "number": 35, "question": "Từ \"clarification\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "clarification /ˌklærɪfɪˈkeɪʃən/: sự làm rõ → Danh từ (n). Dấu hiệu: đuôi -ation."},
+  {"id": "D36", "chapter": "D. Loại từ", "number": 36, "question": "Từ \"accurate\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "accurate /ˈækjərət/: chính xác → Tính từ (adj). Dấu hiệu: đuôi -ate."},
+  {"id": "D37", "chapter": "D. Loại từ", "number": 37, "question": "Từ \"digitise\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "digitise /ˈdɪdʒɪtaɪz/: số hóa → Động từ (v). Dấu hiệu: đuôi -ise."},
+  {"id": "D38", "chapter": "D. Loại từ", "number": 38, "question": "Từ \"critically\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "critically /ˈkrɪtɪkəli/: theo cách phản biện → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D39", "chapter": "D. Loại từ", "number": 39, "question": "Từ \"stimulate\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "stimulate /ˈstɪmjəleɪt/: kích thích, khuyến khích → Động từ (v). Dấu hiệu: đuôi -ate."},
+  {"id": "D40", "chapter": "D. Loại từ", "number": 40, "question": "Từ \"accurately\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "accurately /ˈækjərətli/: một cách chính xác → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D41", "chapter": "D. Loại từ", "number": 41, "question": "Từ \"analysis\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "analysis /əˈnæləsɪs/: sự phân tích → Danh từ (n). Dấu hiệu: đuôi -sis."},
+  {"id": "D42", "chapter": "D. Loại từ", "number": 42, "question": "Từ \"proficiency\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "proficiency /prəˈfɪʃənsi/: sự thành thạo, trình độ → Danh từ (n). Dấu hiệu: đuôi -cy."},
+  {"id": "D43", "chapter": "D. Loại từ", "number": 43, "question": "Từ \"valuable\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "valuable /ˈvæljuəbəl/: có giá trị → Tính từ (adj). Dấu hiệu: đuôi -able."},
+  {"id": "D44", "chapter": "D. Loại từ", "number": 44, "question": "Từ \"maintain\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "maintain /meɪnˈteɪn/: duy trì, bảo trì → Động từ (v)."},
+  {"id": "D45", "chapter": "D. Loại từ", "number": 45, "question": "Từ \"accuracy\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "accuracy /ˈækjərəsi/: sự chính xác → Danh từ (n). Dấu hiệu: đuôi -cy."},
+  {"id": "D46", "chapter": "D. Loại từ", "number": 46, "question": "Từ \"dangerous\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "dangerous /ˈdeɪndʒərəs/: nguy hiểm → Tính từ (adj). Dấu hiệu: đuôi -ous."},
+  {"id": "D47", "chapter": "D. Loại từ", "number": 47, "question": "Từ \"analyse\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "analyse /ˈænəlaɪz/: phân tích → Động từ (v)."},
+  {"id": "D48", "chapter": "D. Loại từ", "number": 48, "question": "Từ \"environmentally\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "environmentally /ɪnˌvaɪrənˈmentəli/: về mặt môi trường → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D49", "chapter": "D. Loại từ", "number": 49, "question": "Từ \"attentively\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "attentively /əˈtentɪvli/: một cách chăm chú → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D50", "chapter": "D. Loại từ", "number": 50, "question": "Từ \"attentive\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "attentive /əˈtentɪv/: chăm chú → Tính từ (adj). Dấu hiệu: đuôi -ive."},
+  {"id": "D51", "chapter": "D. Loại từ", "number": 51, "question": "Từ \"imagination\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "imagination /ɪˌmædʒɪˈneɪʃən/: sự tưởng tượng → Danh từ (n). Dấu hiệu: đuôi -ation."},
+  {"id": "D52", "chapter": "D. Loại từ", "number": 52, "question": "Từ \"effectiveness\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "effectiveness /ɪˈfektɪvnəs/: tính hiệu quả → Danh từ (n). Dấu hiệu: đuôi -ness."},
+  {"id": "D53", "chapter": "D. Loại từ", "number": 53, "question": "Từ \"visually\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "visually /ˈvɪʒuəli/: về mặt thị giác → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D54", "chapter": "D. Loại từ", "number": 54, "question": "Từ \"assistance\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "assistance /əˈsɪstəns/: sự hỗ trợ → Danh từ (n). Dấu hiệu: đuôi -ance."},
+  {"id": "D55", "chapter": "D. Loại từ", "number": 55, "question": "Từ \"effectively\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "effectively /ɪˈfektɪvli/: một cách hiệu quả → Trạng từ (adv). Dấu hiệu: đuôi -ly."},
+  {"id": "D56", "chapter": "D. Loại từ", "number": 56, "question": "Từ \"capability\" thuộc loại từ nào?", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "capability /ˌkeɪpəˈbɪləti/: khả năng, năng lực → Danh từ (n). Dấu hiệu: đuôi -ity."},
+  {"id": "D57", "chapter": "D. Loại từ", "number": 57, "question": "Chỗ trống cần loại từ nào? The results of the experiment were completely ______.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "Sau \"were\" + trạng từ cần tính từ. → Tính từ (adj)."},
+  {"id": "D58", "chapter": "D. Loại từ", "number": 58, "question": "Chỗ trống cần loại từ nào? Her ______ in coding impressed the interviewers.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "Sau tính từ sở hữu \"Her\" cần danh từ. → Danh từ (n)."},
+  {"id": "D59", "chapter": "D. Loại từ", "number": 59, "question": "Chỗ trống cần loại từ nào? Scientists use AI to solve ______ problems such as pollution.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "Trước danh từ \"problems\" cần tính từ. → Tính từ (adj)."},
+  {"id": "D60", "chapter": "D. Loại từ", "number": 60, "question": "Chỗ trống cần loại từ nào? The ______ version of the software runs much faster.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "Trước danh từ \"version\" cần tính từ. → Tính từ (adj)."},
+  {"id": "D61", "chapter": "D. Loại từ", "number": 61, "question": "Chỗ trống cần loại từ nào? Recent ______ in AI have changed the way we study.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "Sau tính từ \"Recent\" cần danh từ. → Danh từ (n)."},
+  {"id": "D62", "chapter": "D. Loại từ", "number": 62, "question": "Chỗ trống cần loại từ nào? The company sent an ______ for the error in its software.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "Sau mạo từ \"an\" cần danh từ. → Danh từ (n)."},
+  {"id": "D63", "chapter": "D. Loại từ", "number": 63, "question": "Chỗ trống cần loại từ nào? AI could ______ replace some jobs in the future.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "Giữa \"could\" và động từ \"replace\" cần trạng từ. → Trạng từ (adv)."},
+  {"id": "D64", "chapter": "D. Loại từ", "number": 64, "question": "Chỗ trống cần loại từ nào? The ______ question started a heated debate about AI.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "Giữa \"The\" và danh từ \"question\" cần tính từ. → Tính từ (adj)."},
+  {"id": "D65", "chapter": "D. Loại từ", "number": 65, "question": "Chỗ trống cần loại từ nào? A detailed ______ of the data showed that the model was wrong.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "Sau \"A + tính từ\" cần danh từ. → Danh từ (n)."},
+  {"id": "D66", "chapter": "D. Loại từ", "number": 66, "question": "Chỗ trống cần loại từ nào? Regular ______ keeps the robots working well.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "Tính từ \"Regular\" + danh từ, làm chủ ngữ. → Danh từ (n)."},
+  {"id": "D67", "chapter": "D. Loại từ", "number": 67, "question": "Chỗ trống cần loại từ nào? Virtual reality makes lessons more ______ for students.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "\"make + O + adj\". → Tính từ (adj)."},
+  {"id": "D68", "chapter": "D. Loại từ", "number": 68, "question": "Chỗ trống cần loại từ nào? Japan is one of the most ______ advanced countries in the world.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "Bổ nghĩa cho tính từ \"advanced\" cần trạng từ. → Trạng từ (adv)."},
+  {"id": "D69", "chapter": "D. Loại từ", "number": 69, "question": "Chỗ trống cần loại từ nào? There has been a great ______ in speech recognition technology.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "Sau \"a great\" cần danh từ. → Danh từ (n)."},
+  {"id": "D70", "chapter": "D. Loại từ", "number": 70, "question": "Chỗ trống cần loại từ nào? The students listened ______ to the scientist's talk.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "Bổ nghĩa cho động từ \"listened\" cần trạng từ. → Trạng từ (adv)."},
+  {"id": "D71", "chapter": "D. Loại từ", "number": 71, "question": "Chỗ trống cần loại từ nào? The ______ of online courses makes learning more flexible.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 0, "explanation": "Cấu trúc \"The ___ of\" cần danh từ. → Danh từ (n)."},
+  {"id": "D72", "chapter": "D. Loại từ", "number": 72, "question": "Chỗ trống cần loại từ nào? Modern robots are becoming more and more ______.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 2, "explanation": "Sau linking verb \"become\" cần tính từ. → Tính từ (adj)."},
+  {"id": "D73", "chapter": "D. Loại từ", "number": 73, "question": "Chỗ trống cần loại từ nào? ______, students learned mainly from textbooks and teachers.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "Đầu câu, trước dấu phẩy, bổ nghĩa cả câu cần trạng từ. → Trạng từ (adv)."},
+  {"id": "D74", "chapter": "D. Loại từ", "number": 74, "question": "Chỗ trống cần loại từ nào? Try to ______ the process before you start programming the robot.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "Sau \"Try to\" cần động từ nguyên mẫu. → Động từ (v)."},
+  {"id": "D75", "chapter": "D. Loại từ", "number": 75, "question": "Chỗ trống cần loại từ nào? The library plans to ______ all its old books so people can read them online.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "\"plan to\" + động từ nguyên mẫu. → Động từ (v)."},
+  {"id": "D76", "chapter": "D. Loại từ", "number": 76, "question": "Chỗ trống cần loại từ nào? Some people think that powerful AI could ______ humanity.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "Sau \"could\" cần động từ nguyên mẫu, có tân ngữ theo sau. → Động từ (v)."},
+  {"id": "D77", "chapter": "D. Loại từ", "number": 77, "question": "Chỗ trống cần loại từ nào? Students should learn to think ______ about information from chatbots.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "Bổ nghĩa cho động từ \"think\" cần trạng từ. → Trạng từ (adv)."},
+  {"id": "D78", "chapter": "D. Loại từ", "number": 78, "question": "Chỗ trống cần loại từ nào? You can ______ the virtual assistant by saying its name.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "Sau \"can\" cần động từ nguyên mẫu. → Động từ (v)."},
+  {"id": "D79", "chapter": "D. Loại từ", "number": 79, "question": "Chỗ trống cần loại từ nào? Teachers can use AI to ______ students' progress.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 1, "explanation": "Sau \"to\" (chỉ mục đích) cần động từ nguyên mẫu. → Động từ (v)."},
+  {"id": "D80", "chapter": "D. Loại từ", "number": 80, "question": "Chỗ trống cần loại từ nào? The chatbot replied to my question ______.", "options": ["Danh từ (n)", "Động từ (v)", "Tính từ (adj)", "Trạng từ (adv)"], "answer": 3, "explanation": "Bổ nghĩa cho động từ \"replied\" cần trạng từ. → Trạng từ (adv)."}
+];
+
+const FORMULA_SECTIONS = [
+  {"title": "Cụm danh từ", "items": ["<b>artificial intelligence (AI)</b>: trí tuệ nhân tạo", "<b>critical thinking</b>: tư duy phản biện", "<b>digital portfolio</b>: hồ sơ năng lực số", "<b>facial recognition</b>: nhận diện khuôn mặt", "<b>hands-on experience</b>: kinh nghiệm thực hành", "<b>human-like behaviour</b>: hành vi giống con người", "<b>personalised learning</b>: học tập được cá nhân hóa", "<b>scientific research</b>: nghiên cứu khoa học", "<b>speech recognition</b>: nhận diện giọng nói", "<b>technological platform</b>: nền tảng công nghệ", "<b>vacuum cleaner</b>: máy hút bụi", "<b>virtual assistant</b>: trợ lý ảo", "<b>virtual reality</b>: thực tế ảo", "<b>voice command</b>: lệnh bằng giọng nói, khẩu lệnh"]},
+  {"title": "Động từ + danh từ / tính từ", "items": ["<b>analyse data/information</b>: phân tích dữ liệu/thông tin", "<b>answer questions about sth</b>: trả lời câu hỏi về cái gì", "<b>collect data from sb/sth</b>: thu thập dữ liệu từ ai/cái gì", "<b>explore new opportunities</b>: khám phá cơ hội mới", "<b>give feedback on sth</b>: đưa ra phản hồi về cái gì", "<b>have an impact on sth</b>: có ảnh hưởng tới cái gì", "<b>mark a milestone in sth</b>: đánh dấu một cột mốc trong cái gì", "<b>play an important role in sth</b>: đóng vai trò quan trọng trong cái gì", "<b>upgrade software/system</b>: nâng cấp phần mềm/hệ thống", "<b>become dependent on sth</b>: trở nên phụ thuộc vào cái gì", "<b>keep sb engaged in sth</b>: khiến ai hứng thú/tham gia vào việc gì"]},
+  {"title": "Cụm động từ", "items": ["<b>carry out sth</b>: thực hiện cái gì", "<b>find out about sth</b>: tìm hiểu về cái gì", "<b>log in to sth</b>: đăng nhập vào cái gì", "<b>set up sth / set sth up</b>: thiết lập, cài đặt cái gì", "<b>turn off sth / turn sth off</b>: tắt cái gì đi", "<b>turn on sth / turn sth on</b>: bật cái gì lên"]},
+  {"title": "Động từ + giới từ", "items": ["<b>apologise for sth / V-ing</b>: xin lỗi vì điều gì/vì đã làm gì", "<b>apply for sth</b>: nộp đơn xin cái gì", "<b>benefit from sth</b>: hưởng lợi từ cái gì", "<b>comment on sth</b>: bình luận/nhận xét về cái gì", "<b>depend on sb/sth</b>: phụ thuộc vào ai/cái gì", "<b>interact with sb/sth</b>: tương tác với ai/cái gì", "<b>react to sth</b>: phản ứng với cái gì", "<b>respond to sth</b>: phản hồi/đáp lại cái gì", "<b>worry about sth</b>: lo lắng về cái gì", "<b>in response to sth</b>: để đáp lại điều gì"]},
+  {"title": "Cấu trúc", "items": ["<b>ask sb to do sth</b>: yêu cầu ai làm gì", "<b>be based on sth</b>: dựa trên cái gì", "<b>be capable of V-ing</b>: có khả năng làm gì", "<b>be connected to sth</b>: được kết nối với cái gì", "<b>be designed to do sth</b>: được thiết kế để làm gì", "<b>be powered by sth</b>: được vận hành/hỗ trợ bởi cái gì", "<b>be used to do sth = be used for V-ing</b>: được dùng để làm gì", "<b>engage sb in sth</b>: thu hút ai vào việc gì", "<b>explain sth to sb</b>: giải thích cái gì cho ai", "<b>help sb with sth</b>: giúp ai với việc gì", "<b>make it easier for sb to do sth</b>: khiến việc gì dễ hơn cho ai", "<b>make sb/sth + adj</b>: khiến ai/cái gì trở nên như thế nào", "<b>offer sth to sb</b>: cung cấp/đưa ra cái gì cho ai", "<b>programme sth to do sth</b>: lập trình cái gì để làm gì", "<b>provide sb with sth = provide sth for sb</b>: cung cấp cho ai cái gì", "<b>sort sth into sth</b>: phân loại cái gì thành cái gì", "<b>support sb in/with sth</b>: hỗ trợ ai trong/về việc gì", "<b>upload sth onto/to sth</b>: tải cái gì lên nền tảng nào"]},
+  {"title": "Mẹo làm word formation", "items": ["Sau mạo từ / tính từ thường cần <b>danh từ</b>.", "Trước danh từ, sau to be / linking verb thường cần <b>tính từ</b>.", "Bổ nghĩa cho động từ, tính từ, cả câu dùng <b>trạng từ</b>.", "Sau to / can / should dùng <b>động từ nguyên mẫu</b>."]},
+  {"title": "Dấu hiệu nhận biết loại từ", "items": ["<b>Danh từ</b>: -tion, -sion, -ment, -ance, -ence, -ity, -ness, -cy", "<b>Động từ</b>: -ise, -ate, -ify", "<b>Tính từ</b>: -able, -ive, -al, -ic, -ous, -ful", "<b>Trạng từ</b>: thường là tính từ + -ly", "Đuôi từ chỉ là dấu hiệu, có ngoại lệ (vd: <i>potential</i> vừa là tính từ vừa là danh từ)."]}
+];
+
+// set: A = từ vựng, B = cụm từ, C = họ từ (dùng cho Nối từ & Gõ từ)
+const VOCAB = [
+  {"set": "A", "word": "accurate", "type": "adj", "ipa": "ˈækjərət", "meaning": "chính xác", "alt": ""},
+  {"set": "A", "word": "activate", "type": "v", "ipa": "ˈæktɪveɪt", "meaning": "kích hoạt, khởi động", "alt": "trigger"},
+  {"set": "A", "word": "advanced", "type": "adj", "ipa": "ədˈvɑːnst", "meaning": "tiên tiến, trình độ cao", "alt": "sophisticated"},
+  {"set": "A", "word": "analyse", "type": "v", "ipa": "ˈænəlaɪz", "meaning": "phân tích", "alt": "scrutinise"},
+  {"set": "A", "word": "apologise", "type": "v", "ipa": "əˈpɒlədʒaɪz", "meaning": "xin lỗi", "alt": ""},
+  {"set": "A", "word": "appear", "type": "v", "ipa": "əˈpɪər", "meaning": "xuất hiện", "alt": ""},
+  {"set": "A", "word": "application", "type": "n", "ipa": "ˌæplɪˈkeɪʃən", "meaning": "sự ứng dụng, áp dụng; đơn xin", "alt": ""},
+  {"set": "A", "word": "artificial", "type": "adj", "ipa": "ˌɑːtɪˈfɪʃəl", "meaning": "nhân tạo", "alt": "synthetic"},
+  {"set": "A", "word": "assign", "type": "v", "ipa": "əˈsaɪn", "meaning": "giao nhiệm vụ", "alt": ""},
+  {"set": "A", "word": "assist", "type": "v", "ipa": "əˈsɪst", "meaning": "hỗ trợ", "alt": ""},
+  {"set": "A", "word": "attention", "type": "n", "ipa": "əˈtenʃən", "meaning": "sự chú ý", "alt": ""},
+  {"set": "A", "word": "available", "type": "adj", "ipa": "əˈveɪləbəl", "meaning": "có sẵn", "alt": ""},
+  {"set": "A", "word": "battery", "type": "n", "ipa": "ˈbætəri", "meaning": "pin", "alt": ""},
+  {"set": "A", "word": "capable", "type": "adj", "ipa": "ˈkeɪpəbəl", "meaning": "có khả năng", "alt": ""},
+  {"set": "A", "word": "chatbot", "type": "n", "ipa": "ˈtʃætbɒt", "meaning": "chương trình trò chuyện tự động", "alt": ""},
+  {"set": "A", "word": "clarify", "type": "v", "ipa": "ˈklærɪfaɪ", "meaning": "làm rõ", "alt": "elucidate"},
+  {"set": "A", "word": "concept", "type": "n", "ipa": "ˈkɒnsept", "meaning": "khái niệm, ý tưởng", "alt": ""},
+  {"set": "A", "word": "connect", "type": "v", "ipa": "kəˈnekt", "meaning": "kết nối", "alt": ""},
+  {"set": "A", "word": "control", "type": "n/v", "ipa": "kənˈtrəʊl", "meaning": "điều khiển, kiểm soát; sự kiểm soát", "alt": ""},
+  {"set": "A", "word": "critical", "type": "adj", "ipa": "ˈkrɪtɪkəl", "meaning": "có tính phản biện; quan trọng", "alt": ""},
+  {"set": "A", "word": "danger", "type": "n", "ipa": "ˈdeɪndʒər", "meaning": "sự nguy hiểm", "alt": ""},
+  {"set": "A", "word": "data", "type": "n", "ipa": "ˈdeɪtə", "meaning": "dữ liệu", "alt": ""},
+  {"set": "A", "word": "database", "type": "n", "ipa": "ˈdeɪtəbeɪs", "meaning": "cơ sở dữ liệu", "alt": ""},
+  {"set": "A", "word": "depend", "type": "v", "ipa": "dɪˈpend", "meaning": "phụ thuộc", "alt": ""},
+  {"set": "A", "word": "digital", "type": "adj", "ipa": "ˈdɪdʒɪtəl", "meaning": "thuộc kỹ thuật số", "alt": ""},
+  {"set": "A", "word": "effective", "type": "adj", "ipa": "ɪˈfektɪv", "meaning": "hiệu quả", "alt": ""},
+  {"set": "A", "word": "engage", "type": "v", "ipa": "ɪnˈɡeɪdʒ", "meaning": "thu hút; tham gia", "alt": ""},
+  {"set": "A", "word": "engineer", "type": "n", "ipa": "ˌendʒɪˈnɪər", "meaning": "kỹ sư", "alt": ""},
+  {"set": "A", "word": "environment", "type": "n", "ipa": "ɪnˈvaɪrənmənt", "meaning": "môi trường", "alt": ""},
+  {"set": "A", "word": "evolution", "type": "n", "ipa": "ˌiːvəˈluːʃən", "meaning": "sự tiến hóa, phát triển", "alt": ""},
+  {"set": "A", "word": "exhibit", "type": "v", "ipa": "ɪɡˈzɪbɪt", "meaning": "trưng bày, thể hiện", "alt": ""},
+  {"set": "A", "word": "explore", "type": "v", "ipa": "ɪkˈsplɔːr", "meaning": "khám phá", "alt": "delve into"},
+  {"set": "A", "word": "express", "type": "v", "ipa": "ɪkˈspres", "meaning": "diễn đạt, bày tỏ", "alt": ""},
+  {"set": "A", "word": "facial", "type": "adj", "ipa": "ˈfeɪʃəl", "meaning": "thuộc khuôn mặt", "alt": ""},
+  {"set": "A", "word": "feedback", "type": "n", "ipa": "ˈfiːdbæk", "meaning": "phản hồi", "alt": ""},
+  {"set": "A", "word": "function", "type": "n/v", "ipa": "ˈfʌŋkʃən", "meaning": "chức năng; hoạt động, vận hành", "alt": ""},
+  {"set": "A", "word": "gesture", "type": "n", "ipa": "ˈdʒestʃər", "meaning": "cử chỉ, điệu bộ", "alt": ""},
+  {"set": "A", "word": "hands-on", "type": "adj", "ipa": "ˌhændz ˈɒn", "meaning": "thực hành, thực tế", "alt": ""},
+  {"set": "A", "word": "human", "type": "n/adj", "ipa": "ˈhjuːmən", "meaning": "con người; thuộc con người", "alt": ""},
+  {"set": "A", "word": "human-like", "type": "adj", "ipa": "ˈhjuːmən laɪk", "meaning": "giống con người", "alt": ""},
+  {"set": "A", "word": "identity", "type": "n", "ipa": "aɪˈdentəti", "meaning": "danh tính", "alt": ""},
+  {"set": "A", "word": "imagine", "type": "v", "ipa": "ɪˈmædʒɪn", "meaning": "tưởng tượng", "alt": ""},
+  {"set": "A", "word": "imitate", "type": "v", "ipa": "ˈɪmɪteɪt", "meaning": "bắt chước, mô phỏng", "alt": "emulate"},
+  {"set": "A", "word": "impact", "type": "n/v", "ipa": "ˈɪmpækt", "meaning": "ảnh hưởng; tác động", "alt": ""},
+  {"set": "A", "word": "improve", "type": "v", "ipa": "ɪmˈpruːv", "meaning": "cải thiện", "alt": "enhance"},
+  {"set": "A", "word": "instant", "type": "adj", "ipa": "ˈɪnstənt", "meaning": "tức thời", "alt": ""},
+  {"set": "A", "word": "interact", "type": "v", "ipa": "ˌɪntəˈrækt", "meaning": "tương tác", "alt": ""},
+  {"set": "A", "word": "interrupt", "type": "v", "ipa": "ˌɪntəˈrʌpt", "meaning": "ngắt lời, làm gián đoạn", "alt": ""},
+  {"set": "A", "word": "maintain", "type": "v", "ipa": "meɪnˈteɪn", "meaning": "duy trì, bảo trì", "alt": ""},
+  {"set": "A", "word": "milestone", "type": "n", "ipa": "ˈmaɪlstəʊn", "meaning": "cột mốc quan trọng", "alt": "landmark"},
+  {"set": "A", "word": "offer", "type": "n/v", "ipa": "ˈɒfər", "meaning": "cung cấp, đưa ra; lời đề nghị", "alt": ""},
+  {"set": "A", "word": "operate", "type": "v", "ipa": "ˈɒpəreɪt", "meaning": "vận hành", "alt": ""},
+  {"set": "A", "word": "perform", "type": "v", "ipa": "pəˈfɔːm", "meaning": "thực hiện, trình diễn", "alt": ""},
+  {"set": "A", "word": "personalised", "type": "adj", "ipa": "ˈpɜːsənəlaɪzd", "meaning": "được cá nhân hóa", "alt": "tailored"},
+  {"set": "A", "word": "platform", "type": "n", "ipa": "ˈplætfɔːm", "meaning": "nền tảng (công nghệ)", "alt": ""},
+  {"set": "A", "word": "portfolio", "type": "n", "ipa": "pɔːtˈfəʊliəʊ", "meaning": "hồ sơ năng lực; tập hồ sơ cá nhân", "alt": ""},
+  {"set": "A", "word": "potential", "type": "adj/n", "ipa": "pəˈtenʃəl", "meaning": "tiềm năng; khả năng tiềm tàng", "alt": ""},
+  {"set": "A", "word": "predict", "type": "v", "ipa": "prɪˈdɪkt", "meaning": "dự đoán", "alt": "anticipate"},
+  {"set": "A", "word": "proficient", "type": "adj", "ipa": "prəˈfɪʃənt", "meaning": "thành thạo", "alt": "adept"},
+  {"set": "A", "word": "programme", "type": "n/v", "ipa": "ˈprəʊɡræm", "meaning": "lập trình; chương trình", "alt": ""},
+  {"set": "A", "word": "provoke", "type": "v", "ipa": "prəˈvəʊk", "meaning": "gây ra, kích thích", "alt": ""},
+  {"set": "A", "word": "qualify", "type": "v", "ipa": "ˈkwɒlɪfaɪ", "meaning": "đủ điều kiện", "alt": ""},
+  {"set": "A", "word": "ready-made", "type": "adj", "ipa": "ˌredi ˈmeɪd", "meaning": "làm sẵn, có sẵn", "alt": ""},
+  {"set": "A", "word": "recognise", "type": "v", "ipa": "ˈrekəɡnaɪz", "meaning": "nhận ra, nhận diện", "alt": "discern"},
+  {"set": "A", "word": "recognition", "type": "n", "ipa": "ˌrekəɡˈnɪʃən", "meaning": "sự nhận diện, nhận dạng", "alt": ""},
+  {"set": "A", "word": "recommend", "type": "v", "ipa": "ˌrekəˈmend", "meaning": "đề xuất, giới thiệu", "alt": ""},
+  {"set": "A", "word": "remote", "type": "adj", "ipa": "rɪˈməʊt", "meaning": "từ xa, xa xôi", "alt": ""},
+  {"set": "A", "word": "respond", "type": "v", "ipa": "rɪˈspɒnd", "meaning": "phản hồi, đáp lại", "alt": ""},
+  {"set": "A", "word": "robotic", "type": "adj", "ipa": "rəʊˈbɒtɪk", "meaning": "thuộc rô-bốt", "alt": ""},
+  {"set": "A", "word": "scientist", "type": "n", "ipa": "ˈsaɪəntɪst", "meaning": "nhà khoa học", "alt": ""},
+  {"set": "A", "word": "software", "type": "n", "ipa": "ˈsɒftweər", "meaning": "phần mềm", "alt": ""},
+  {"set": "A", "word": "species", "type": "n", "ipa": "ˈspiːʃiːz", "meaning": "loài", "alt": ""},
+  {"set": "A", "word": "stimulate", "type": "v", "ipa": "ˈstɪmjəleɪt", "meaning": "kích thích, khuyến khích", "alt": ""},
+  {"set": "A", "word": "technology", "type": "n", "ipa": "tekˈnɒlədʒi", "meaning": "công nghệ", "alt": ""},
+  {"set": "A", "word": "traditional", "type": "adj", "ipa": "trəˈdɪʃənəl", "meaning": "truyền thống", "alt": ""},
+  {"set": "A", "word": "transport", "type": "n/v", "ipa": "ˈtrænspɔːt", "meaning": "vận chuyển; phương tiện giao thông", "alt": ""},
+  {"set": "A", "word": "upgrade", "type": "n/v", "ipa": "ˌʌpˈɡreɪd", "meaning": "nâng cấp; sự nâng cấp", "alt": ""},
+  {"set": "A", "word": "vacuum", "type": "n/v", "ipa": "ˈvækjuːm", "meaning": "chân không; hút bụi", "alt": ""},
+  {"set": "A", "word": "value", "type": "n/v", "ipa": "ˈvæljuː", "meaning": "giá trị; coi trọng", "alt": ""},
+  {"set": "A", "word": "virtual", "type": "adj", "ipa": "ˈvɜːtʃuəl", "meaning": "ảo", "alt": ""},
+  {"set": "A", "word": "visual", "type": "adj", "ipa": "ˈvɪʒuəl", "meaning": "trực quan, thuộc thị giác", "alt": ""},
+  {"set": "B", "word": "artificial intelligence (AI)", "type": "np", "ipa": "", "meaning": "trí tuệ nhân tạo", "alt": ""},
+  {"set": "B", "word": "critical thinking", "type": "np", "ipa": "", "meaning": "tư duy phản biện", "alt": ""},
+  {"set": "B", "word": "digital portfolio", "type": "np", "ipa": "", "meaning": "hồ sơ năng lực số", "alt": ""},
+  {"set": "B", "word": "facial recognition", "type": "np", "ipa": "", "meaning": "nhận diện khuôn mặt", "alt": ""},
+  {"set": "B", "word": "hands-on experience", "type": "np", "ipa": "", "meaning": "kinh nghiệm thực hành", "alt": ""},
+  {"set": "B", "word": "human-like behaviour", "type": "np", "ipa": "", "meaning": "hành vi giống con người", "alt": ""},
+  {"set": "B", "word": "personalised learning", "type": "np", "ipa": "", "meaning": "học tập được cá nhân hóa", "alt": ""},
+  {"set": "B", "word": "scientific research", "type": "np", "ipa": "", "meaning": "nghiên cứu khoa học", "alt": ""},
+  {"set": "B", "word": "speech recognition", "type": "np", "ipa": "", "meaning": "nhận diện giọng nói", "alt": ""},
+  {"set": "B", "word": "technological platform", "type": "np", "ipa": "", "meaning": "nền tảng công nghệ", "alt": ""},
+  {"set": "B", "word": "vacuum cleaner", "type": "np", "ipa": "", "meaning": "máy hút bụi", "alt": ""},
+  {"set": "B", "word": "virtual assistant", "type": "np", "ipa": "", "meaning": "trợ lý ảo", "alt": ""},
+  {"set": "B", "word": "virtual reality", "type": "np", "ipa": "", "meaning": "thực tế ảo", "alt": ""},
+  {"set": "B", "word": "voice command", "type": "np", "ipa": "", "meaning": "lệnh bằng giọng nói, khẩu lệnh", "alt": ""},
+  {"set": "B", "word": "analyse data/information", "type": "v-n", "ipa": "", "meaning": "phân tích dữ liệu/thông tin", "alt": ""},
+  {"set": "B", "word": "answer questions about sth", "type": "v-n", "ipa": "", "meaning": "trả lời câu hỏi về cái gì", "alt": ""},
+  {"set": "B", "word": "collect data from sb/sth", "type": "v-n", "ipa": "", "meaning": "thu thập dữ liệu từ ai/cái gì", "alt": ""},
+  {"set": "B", "word": "explore new opportunities", "type": "v-n", "ipa": "", "meaning": "khám phá cơ hội mới", "alt": ""},
+  {"set": "B", "word": "give feedback on sth", "type": "v-n", "ipa": "", "meaning": "đưa ra phản hồi về cái gì", "alt": ""},
+  {"set": "B", "word": "have an impact on sth", "type": "v-n", "ipa": "", "meaning": "có ảnh hưởng tới cái gì", "alt": ""},
+  {"set": "B", "word": "mark a milestone in sth", "type": "v-n", "ipa": "", "meaning": "đánh dấu một cột mốc trong cái gì", "alt": ""},
+  {"set": "B", "word": "play an important role in sth", "type": "v-n", "ipa": "", "meaning": "đóng vai trò quan trọng trong cái gì", "alt": ""},
+  {"set": "B", "word": "upgrade software/system", "type": "v-n", "ipa": "", "meaning": "nâng cấp phần mềm/hệ thống", "alt": ""},
+  {"set": "B", "word": "become dependent on sth", "type": "v-adj", "ipa": "", "meaning": "trở nên phụ thuộc vào cái gì", "alt": ""},
+  {"set": "B", "word": "keep sb engaged in sth", "type": "v-adj", "ipa": "", "meaning": "khiến ai hứng thú/tham gia vào việc gì", "alt": ""},
+  {"set": "B", "word": "carry out sth", "type": "vp", "ipa": "", "meaning": "thực hiện cái gì", "alt": ""},
+  {"set": "B", "word": "find out about sth", "type": "vp", "ipa": "", "meaning": "tìm hiểu về cái gì", "alt": ""},
+  {"set": "B", "word": "log in to sth", "type": "vp", "ipa": "", "meaning": "đăng nhập vào cái gì", "alt": ""},
+  {"set": "B", "word": "set up sth / set sth up", "type": "vp", "ipa": "", "meaning": "thiết lập, cài đặt cái gì", "alt": ""},
+  {"set": "B", "word": "turn off sth / turn sth off", "type": "vp", "ipa": "", "meaning": "tắt cái gì đi", "alt": ""},
+  {"set": "B", "word": "turn on sth / turn sth on", "type": "vp", "ipa": "", "meaning": "bật cái gì lên", "alt": ""},
+  {"set": "B", "word": "apologise for sth / V-ing", "type": "v-prep", "ipa": "", "meaning": "xin lỗi vì điều gì/vì đã làm gì", "alt": ""},
+  {"set": "B", "word": "apply for sth", "type": "v-prep", "ipa": "", "meaning": "nộp đơn xin cái gì", "alt": ""},
+  {"set": "B", "word": "benefit from sth", "type": "v-prep", "ipa": "", "meaning": "hưởng lợi từ cái gì", "alt": ""},
+  {"set": "B", "word": "comment on sth", "type": "v-prep", "ipa": "", "meaning": "bình luận/nhận xét về cái gì", "alt": ""},
+  {"set": "B", "word": "depend on sb/sth", "type": "v-prep", "ipa": "", "meaning": "phụ thuộc vào ai/cái gì", "alt": ""},
+  {"set": "B", "word": "interact with sb/sth", "type": "v-prep", "ipa": "", "meaning": "tương tác với ai/cái gì", "alt": ""},
+  {"set": "B", "word": "react to sth", "type": "v-prep", "ipa": "", "meaning": "phản ứng với cái gì", "alt": ""},
+  {"set": "B", "word": "respond to sth", "type": "v-prep", "ipa": "", "meaning": "phản hồi/đáp lại cái gì", "alt": ""},
+  {"set": "B", "word": "worry about sth", "type": "v-prep", "ipa": "", "meaning": "lo lắng về cái gì", "alt": ""},
+  {"set": "B", "word": "in response to sth", "type": "phrase", "ipa": "", "meaning": "để đáp lại điều gì", "alt": ""},
+  {"set": "B", "word": "ask sb to do sth", "type": "structure", "ipa": "", "meaning": "yêu cầu ai làm gì", "alt": ""},
+  {"set": "B", "word": "be based on sth", "type": "structure", "ipa": "", "meaning": "dựa trên cái gì", "alt": ""},
+  {"set": "B", "word": "be capable of V-ing", "type": "structure", "ipa": "", "meaning": "có khả năng làm gì", "alt": ""},
+  {"set": "B", "word": "be connected to sth", "type": "structure", "ipa": "", "meaning": "được kết nối với cái gì", "alt": ""},
+  {"set": "B", "word": "be designed to do sth", "type": "structure", "ipa": "", "meaning": "được thiết kế để làm gì", "alt": ""},
+  {"set": "B", "word": "be powered by sth", "type": "structure", "ipa": "", "meaning": "được vận hành/hỗ trợ bởi cái gì", "alt": ""},
+  {"set": "B", "word": "be used to do sth = be used for V-ing", "type": "structure", "ipa": "", "meaning": "được dùng để làm gì", "alt": ""},
+  {"set": "B", "word": "engage sb in sth", "type": "structure", "ipa": "", "meaning": "thu hút ai vào việc gì", "alt": ""},
+  {"set": "B", "word": "explain sth to sb", "type": "structure", "ipa": "", "meaning": "giải thích cái gì cho ai", "alt": ""},
+  {"set": "B", "word": "help sb with sth", "type": "structure", "ipa": "", "meaning": "giúp ai với việc gì", "alt": ""},
+  {"set": "B", "word": "make it easier for sb to do sth", "type": "structure", "ipa": "", "meaning": "khiến việc gì dễ hơn cho ai", "alt": ""},
+  {"set": "B", "word": "make sb/sth + adj", "type": "structure", "ipa": "", "meaning": "khiến ai/cái gì trở nên như thế nào", "alt": ""},
+  {"set": "B", "word": "offer sth to sb", "type": "structure", "ipa": "", "meaning": "cung cấp/đưa ra cái gì cho ai", "alt": ""},
+  {"set": "B", "word": "programme sth to do sth", "type": "structure", "ipa": "", "meaning": "lập trình cái gì để làm gì", "alt": ""},
+  {"set": "B", "word": "provide sb with sth = provide sth for sb", "type": "structure", "ipa": "", "meaning": "cung cấp cho ai cái gì", "alt": ""},
+  {"set": "B", "word": "sort sth into sth", "type": "structure", "ipa": "", "meaning": "phân loại cái gì thành cái gì", "alt": ""},
+  {"set": "B", "word": "support sb in/with sth", "type": "structure", "ipa": "", "meaning": "hỗ trợ ai trong/về việc gì", "alt": ""},
+  {"set": "B", "word": "upload sth onto/to sth", "type": "structure", "ipa": "", "meaning": "tải cái gì lên nền tảng nào", "alt": ""},
+  {"set": "C", "word": "accurate", "type": "adj", "ipa": "ˈækjərət", "meaning": "chính xác", "alt": ""},
+  {"set": "C", "word": "accuracy", "type": "n", "ipa": "ˈækjərəsi", "meaning": "sự chính xác", "alt": ""},
+  {"set": "C", "word": "accurately", "type": "adv", "ipa": "ˈækjərətli", "meaning": "một cách chính xác", "alt": ""},
+  {"set": "C", "word": "activate", "type": "v", "ipa": "ˈæktɪveɪt", "meaning": "kích hoạt", "alt": ""},
+  {"set": "C", "word": "activation", "type": "n", "ipa": "ˌæktɪˈveɪʃən", "meaning": "sự kích hoạt", "alt": ""},
+  {"set": "C", "word": "active", "type": "adj", "ipa": "ˈæktɪv", "meaning": "đang hoạt động; chủ động", "alt": ""},
+  {"set": "C", "word": "inactive", "type": "adj", "ipa": "ɪnˈæktɪv", "meaning": "không hoạt động", "alt": ""},
+  {"set": "C", "word": "advance", "type": "n/v", "ipa": "ədˈvɑːns", "meaning": "sự tiến bộ; tiến bộ", "alt": ""},
+  {"set": "C", "word": "advanced", "type": "adj", "ipa": "ədˈvɑːnst", "meaning": "tiên tiến", "alt": ""},
+  {"set": "C", "word": "advancement", "type": "n", "ipa": "ədˈvɑːnsmənt", "meaning": "sự tiến bộ, phát triển", "alt": ""},
+  {"set": "C", "word": "analyse", "type": "v", "ipa": "ˈænəlaɪz", "meaning": "phân tích", "alt": ""},
+  {"set": "C", "word": "analysis", "type": "n", "ipa": "əˈnæləsɪs", "meaning": "sự phân tích", "alt": ""},
+  {"set": "C", "word": "analytical", "type": "adj", "ipa": "ˌænəˈlɪtɪkəl", "meaning": "có tính phân tích", "alt": ""},
+  {"set": "C", "word": "apologise", "type": "v", "ipa": "əˈpɒlədʒaɪz", "meaning": "xin lỗi", "alt": ""},
+  {"set": "C", "word": "apology", "type": "n", "ipa": "əˈpɒlədʒi", "meaning": "lời xin lỗi", "alt": ""},
+  {"set": "C", "word": "apologetic", "type": "adj", "ipa": "əˌpɒləˈdʒetɪk", "meaning": "có vẻ hối lỗi", "alt": ""},
+  {"set": "C", "word": "appear", "type": "v", "ipa": "əˈpɪər", "meaning": "xuất hiện", "alt": ""},
+  {"set": "C", "word": "appearance", "type": "n", "ipa": "əˈpɪərəns", "meaning": "ngoại hình; sự xuất hiện", "alt": ""},
+  {"set": "C", "word": "disappear", "type": "v", "ipa": "ˌdɪsəˈpɪər", "meaning": "biến mất", "alt": ""},
+  {"set": "C", "word": "apply", "type": "v", "ipa": "əˈplaɪ", "meaning": "áp dụng; nộp đơn", "alt": ""},
+  {"set": "C", "word": "application", "type": "n", "ipa": "ˌæplɪˈkeɪʃən", "meaning": "sự ứng dụng; đơn xin", "alt": ""},
+  {"set": "C", "word": "applicant", "type": "n", "ipa": "ˈæplɪkənt", "meaning": "người nộp đơn", "alt": ""},
+  {"set": "C", "word": "applicable", "type": "adj", "ipa": "əˈplɪkəbəl", "meaning": "có thể áp dụng được", "alt": ""},
+  {"set": "C", "word": "assign", "type": "v", "ipa": "əˈsaɪn", "meaning": "giao nhiệm vụ", "alt": ""},
+  {"set": "C", "word": "assignment", "type": "n", "ipa": "əˈsaɪnmənt", "meaning": "bài tập, nhiệm vụ được giao", "alt": ""},
+  {"set": "C", "word": "assist", "type": "v", "ipa": "əˈsɪst", "meaning": "hỗ trợ", "alt": ""},
+  {"set": "C", "word": "assistant", "type": "n", "ipa": "əˈsɪstənt", "meaning": "trợ lý", "alt": ""},
+  {"set": "C", "word": "assistance", "type": "n", "ipa": "əˈsɪstəns", "meaning": "sự hỗ trợ", "alt": ""},
+  {"set": "C", "word": "attention", "type": "n", "ipa": "əˈtenʃən", "meaning": "sự chú ý", "alt": ""},
+  {"set": "C", "word": "attentive", "type": "adj", "ipa": "əˈtentɪv", "meaning": "chăm chú", "alt": ""},
+  {"set": "C", "word": "attentively", "type": "adv", "ipa": "əˈtentɪvli", "meaning": "một cách chăm chú", "alt": ""},
+  {"set": "C", "word": "available", "type": "adj", "ipa": "əˈveɪləbəl", "meaning": "có sẵn", "alt": ""},
+  {"set": "C", "word": "availability", "type": "n", "ipa": "əˌveɪləˈbɪləti", "meaning": "sự có sẵn", "alt": ""},
+  {"set": "C", "word": "capable", "type": "adj", "ipa": "ˈkeɪpəbəl", "meaning": "có khả năng", "alt": ""},
+  {"set": "C", "word": "capability", "type": "n", "ipa": "ˌkeɪpəˈbɪləti", "meaning": "khả năng, năng lực", "alt": ""},
+  {"set": "C", "word": "incapable", "type": "adj", "ipa": "ɪnˈkeɪpəbəl", "meaning": "không có khả năng", "alt": ""},
+  {"set": "C", "word": "clarify", "type": "v", "ipa": "ˈklærɪfaɪ", "meaning": "làm rõ", "alt": ""},
+  {"set": "C", "word": "clarification", "type": "n", "ipa": "ˌklærɪfɪˈkeɪʃən", "meaning": "sự làm rõ", "alt": ""},
+  {"set": "C", "word": "clear", "type": "adj", "ipa": "klɪər", "meaning": "rõ ràng", "alt": ""},
+  {"set": "C", "word": "concept", "type": "n", "ipa": "ˈkɒnsept", "meaning": "khái niệm", "alt": ""},
+  {"set": "C", "word": "conceptual", "type": "adj", "ipa": "kənˈseptʃuəl", "meaning": "thuộc khái niệm", "alt": ""},
+  {"set": "C", "word": "connect", "type": "v", "ipa": "kəˈnekt", "meaning": "kết nối", "alt": ""},
+  {"set": "C", "word": "connection", "type": "n", "ipa": "kəˈnekʃən", "meaning": "sự kết nối", "alt": ""},
+  {"set": "C", "word": "connected", "type": "adj", "ipa": "kəˈnektɪd", "meaning": "được kết nối", "alt": ""},
+  {"set": "C", "word": "disconnected", "type": "adj", "ipa": "ˌdɪskəˈnektɪd", "meaning": "bị ngắt kết nối", "alt": ""},
+  {"set": "C", "word": "control", "type": "n/v", "ipa": "kənˈtrəʊl", "meaning": "điều khiển; sự kiểm soát", "alt": ""},
+  {"set": "C", "word": "controller", "type": "n", "ipa": "kənˈtrəʊlər", "meaning": "bộ điều khiển", "alt": ""},
+  {"set": "C", "word": "controlled", "type": "adj", "ipa": "kənˈtrəʊld", "meaning": "được kiểm soát", "alt": ""},
+  {"set": "C", "word": "uncontrolled", "type": "adj", "ipa": "ˌʌnkənˈtrəʊld", "meaning": "không được kiểm soát", "alt": ""},
+  {"set": "C", "word": "critical", "type": "adj", "ipa": "ˈkrɪtɪkəl", "meaning": "phản biện; quan trọng", "alt": ""},
+  {"set": "C", "word": "critically", "type": "adv", "ipa": "ˈkrɪtɪkəli", "meaning": "theo cách phản biện", "alt": ""},
+  {"set": "C", "word": "danger", "type": "n", "ipa": "ˈdeɪndʒər", "meaning": "sự nguy hiểm", "alt": ""},
+  {"set": "C", "word": "dangerous", "type": "adj", "ipa": "ˈdeɪndʒərəs", "meaning": "nguy hiểm", "alt": ""},
+  {"set": "C", "word": "endanger", "type": "v", "ipa": "ɪnˈdeɪndʒər", "meaning": "gây nguy hiểm", "alt": ""},
+  {"set": "C", "word": "endangered", "type": "adj", "ipa": "ɪnˈdeɪndʒəd", "meaning": "bị đe dọa", "alt": ""},
+  {"set": "C", "word": "depend", "type": "v", "ipa": "dɪˈpend", "meaning": "phụ thuộc", "alt": ""},
+  {"set": "C", "word": "dependence", "type": "n", "ipa": "dɪˈpendəns", "meaning": "sự phụ thuộc", "alt": ""},
+  {"set": "C", "word": "dependent", "type": "adj", "ipa": "dɪˈpendənt", "meaning": "phụ thuộc", "alt": ""},
+  {"set": "C", "word": "independent", "type": "adj", "ipa": "ˌɪndɪˈpendənt", "meaning": "độc lập", "alt": ""},
+  {"set": "C", "word": "independence", "type": "n", "ipa": "ˌɪndɪˈpendəns", "meaning": "sự độc lập", "alt": ""},
+  {"set": "C", "word": "digital", "type": "adj", "ipa": "ˈdɪdʒɪtəl", "meaning": "thuộc kỹ thuật số", "alt": ""},
+  {"set": "C", "word": "digit", "type": "n", "ipa": "ˈdɪdʒɪt", "meaning": "chữ số", "alt": ""},
+  {"set": "C", "word": "digitise", "type": "v", "ipa": "ˈdɪdʒɪtaɪz", "meaning": "số hóa", "alt": ""},
+  {"set": "C", "word": "digitalisation", "type": "n", "ipa": "ˌdɪdʒɪtəlaɪˈzeɪʃən", "meaning": "sự số hóa", "alt": ""},
+  {"set": "C", "word": "effective", "type": "adj", "ipa": "ɪˈfektɪv", "meaning": "hiệu quả", "alt": ""},
+  {"set": "C", "word": "effectively", "type": "adv", "ipa": "ɪˈfektɪvli", "meaning": "một cách hiệu quả", "alt": ""},
+  {"set": "C", "word": "effectiveness", "type": "n", "ipa": "ɪˈfektɪvnəs", "meaning": "tính hiệu quả", "alt": ""},
+  {"set": "C", "word": "engage", "type": "v", "ipa": "ɪnˈɡeɪdʒ", "meaning": "thu hút; tham gia", "alt": ""},
+  {"set": "C", "word": "engagement", "type": "n", "ipa": "ɪnˈɡeɪdʒmənt", "meaning": "sự tham gia; sự hứng thú", "alt": ""},
+  {"set": "C", "word": "engaged", "type": "adj", "ipa": "ɪnˈɡeɪdʒd", "meaning": "đang tham gia; có hứng thú", "alt": ""},
+  {"set": "C", "word": "engaging", "type": "adj", "ipa": "ɪnˈɡeɪdʒɪŋ", "meaning": "cuốn hút", "alt": ""},
+  {"set": "C", "word": "environment", "type": "n", "ipa": "ɪnˈvaɪrənmənt", "meaning": "môi trường", "alt": ""},
+  {"set": "C", "word": "environmental", "type": "adj", "ipa": "ɪnˌvaɪrənˈmentəl", "meaning": "thuộc môi trường", "alt": ""},
+  {"set": "C", "word": "environmentally", "type": "adv", "ipa": "ɪnˌvaɪrənˈmentəli", "meaning": "về mặt môi trường", "alt": ""},
+  {"set": "C", "word": "evolve", "type": "v", "ipa": "ɪˈvɒlv", "meaning": "tiến hóa, phát triển", "alt": ""},
+  {"set": "C", "word": "evolution", "type": "n", "ipa": "ˌiːvəˈluːʃən", "meaning": "sự tiến hóa", "alt": ""},
+  {"set": "C", "word": "evolutionary", "type": "adj", "ipa": "ˌiːvəˈluːʃənəri", "meaning": "thuộc sự tiến hóa", "alt": ""},
+  {"set": "C", "word": "exhibit", "type": "v", "ipa": "ɪɡˈzɪbɪt", "meaning": "trưng bày, thể hiện", "alt": ""},
+  {"set": "C", "word": "exhibition", "type": "n", "ipa": "ˌeksɪˈbɪʃən", "meaning": "cuộc triển lãm", "alt": ""},
+  {"set": "C", "word": "explore", "type": "v", "ipa": "ɪkˈsplɔːr", "meaning": "khám phá", "alt": ""},
+  {"set": "C", "word": "exploration", "type": "n", "ipa": "ˌekspləˈreɪʃən", "meaning": "sự khám phá, thăm dò", "alt": ""},
+  {"set": "C", "word": "explorer", "type": "n", "ipa": "ɪkˈsplɔːrər", "meaning": "nhà thám hiểm", "alt": ""},
+  {"set": "C", "word": "exploratory", "type": "adj", "ipa": "ɪkˈsplɒrətəri", "meaning": "mang tính thăm dò", "alt": ""},
+  {"set": "C", "word": "express", "type": "v", "ipa": "ɪkˈspres", "meaning": "diễn đạt, bày tỏ", "alt": ""},
+  {"set": "C", "word": "expression", "type": "n", "ipa": "ɪkˈspreʃən", "meaning": "biểu cảm; sự diễn đạt", "alt": ""},
+  {"set": "C", "word": "expressive", "type": "adj", "ipa": "ɪkˈspresɪv", "meaning": "giàu biểu cảm", "alt": ""},
+  {"set": "C", "word": "face", "type": "n", "ipa": "feɪs", "meaning": "khuôn mặt", "alt": ""},
+  {"set": "C", "word": "facial", "type": "adj", "ipa": "ˈfeɪʃəl", "meaning": "thuộc khuôn mặt", "alt": ""},
+  {"set": "C", "word": "function", "type": "n/v", "ipa": "ˈfʌŋkʃən", "meaning": "chức năng; hoạt động", "alt": ""},
+  {"set": "C", "word": "functional", "type": "adj", "ipa": "ˈfʌŋkʃənəl", "meaning": "thuộc chức năng; hoạt động được", "alt": ""},
+  {"set": "C", "word": "functionally", "type": "adv", "ipa": "ˈfʌŋkʃənəli", "meaning": "về mặt chức năng", "alt": ""},
+  {"set": "C", "word": "functionality", "type": "n", "ipa": "ˌfʌŋkʃəˈnæləti", "meaning": "tính năng", "alt": ""},
+  {"set": "C", "word": "human", "type": "n/adj", "ipa": "ˈhjuːmən", "meaning": "con người", "alt": ""},
+  {"set": "C", "word": "human-like", "type": "adj", "ipa": "ˈhjuːmən laɪk", "meaning": "giống con người", "alt": ""},
+  {"set": "C", "word": "humanity", "type": "n", "ipa": "hjuːˈmænəti", "meaning": "nhân loại; lòng nhân đạo", "alt": ""},
+  {"set": "C", "word": "identify", "type": "v", "ipa": "aɪˈdentɪfaɪ", "meaning": "nhận dạng, xác định", "alt": ""},
+  {"set": "C", "word": "identity", "type": "n", "ipa": "aɪˈdentəti", "meaning": "danh tính", "alt": ""},
+  {"set": "C", "word": "identification", "type": "n", "ipa": "aɪˌdentɪfɪˈkeɪʃən", "meaning": "sự nhận dạng", "alt": ""},
+  {"set": "C", "word": "identifiable", "type": "adj", "ipa": "aɪˌdentɪˈfaɪəbəl", "meaning": "có thể nhận dạng được", "alt": ""},
+  {"set": "C", "word": "imagine", "type": "v", "ipa": "ɪˈmædʒɪn", "meaning": "tưởng tượng", "alt": ""},
+  {"set": "C", "word": "imagination", "type": "n", "ipa": "ɪˌmædʒɪˈneɪʃən", "meaning": "sự tưởng tượng", "alt": ""},
+  {"set": "C", "word": "imaginary", "type": "adj", "ipa": "ɪˈmædʒɪnəri", "meaning": "không có thật", "alt": ""},
+  {"set": "C", "word": "imaginative", "type": "adj", "ipa": "ɪˈmædʒɪnətɪv", "meaning": "giàu trí tưởng tượng", "alt": ""},
+  {"set": "C", "word": "imitate", "type": "v", "ipa": "ˈɪmɪteɪt", "meaning": "bắt chước, mô phỏng", "alt": ""},
+  {"set": "C", "word": "imitation", "type": "n", "ipa": "ˌɪmɪˈteɪʃən", "meaning": "sự bắt chước", "alt": ""},
+  {"set": "C", "word": "imitative", "type": "adj", "ipa": "ˈɪmɪtətɪv", "meaning": "có tính bắt chước", "alt": ""},
+  {"set": "C", "word": "impact", "type": "n/v", "ipa": "ˈɪmpækt", "meaning": "ảnh hưởng; tác động", "alt": ""},
+  {"set": "C", "word": "impactful", "type": "adj", "ipa": "ɪmˈpæktfəl", "meaning": "có tác động lớn", "alt": ""},
+  {"set": "C", "word": "improve", "type": "v", "ipa": "ɪmˈpruːv", "meaning": "cải thiện", "alt": ""},
+  {"set": "C", "word": "improvement", "type": "n", "ipa": "ɪmˈpruːvmənt", "meaning": "sự cải thiện", "alt": ""},
+  {"set": "C", "word": "improved", "type": "adj", "ipa": "ɪmˈpruːvd", "meaning": "được cải thiện", "alt": ""},
+  {"set": "C", "word": "instant", "type": "adj", "ipa": "ˈɪnstənt", "meaning": "tức thời", "alt": ""},
+  {"set": "C", "word": "instantly", "type": "adv", "ipa": "ˈɪnstəntli", "meaning": "ngay lập tức", "alt": ""},
+  {"set": "C", "word": "intelligence", "type": "n", "ipa": "ɪnˈtelɪdʒəns", "meaning": "trí thông minh", "alt": ""},
+  {"set": "C", "word": "intelligent", "type": "adj", "ipa": "ɪnˈtelɪdʒənt", "meaning": "thông minh", "alt": ""},
+  {"set": "C", "word": "interact", "type": "v", "ipa": "ˌɪntəˈrækt", "meaning": "tương tác", "alt": ""},
+  {"set": "C", "word": "interaction", "type": "n", "ipa": "ˌɪntəˈrækʃən", "meaning": "sự tương tác", "alt": ""},
+  {"set": "C", "word": "interactive", "type": "adj", "ipa": "ˌɪntəˈræktɪv", "meaning": "có tính tương tác", "alt": ""},
+  {"set": "C", "word": "interactively", "type": "adv", "ipa": "ˌɪntəˈræktɪvli", "meaning": "một cách tương tác", "alt": ""},
+  {"set": "C", "word": "interrupt", "type": "v", "ipa": "ˌɪntəˈrʌpt", "meaning": "ngắt lời, làm gián đoạn", "alt": ""},
+  {"set": "C", "word": "interruption", "type": "n", "ipa": "ˌɪntəˈrʌpʃən", "meaning": "sự gián đoạn", "alt": ""},
+  {"set": "C", "word": "maintain", "type": "v", "ipa": "meɪnˈteɪn", "meaning": "duy trì, bảo trì", "alt": ""},
+  {"set": "C", "word": "maintenance", "type": "n", "ipa": "ˈmeɪntənəns", "meaning": "sự bảo trì", "alt": ""},
+  {"set": "C", "word": "maintained", "type": "adj", "ipa": "meɪnˈteɪnd", "meaning": "được duy trì", "alt": ""},
+  {"set": "C", "word": "offer", "type": "n/v", "ipa": "ˈɒfər", "meaning": "cung cấp; lời đề nghị", "alt": ""},
+  {"set": "C", "word": "offering", "type": "n", "ipa": "ˈɒfərɪŋ", "meaning": "sản phẩm/dịch vụ được cung cấp", "alt": ""},
+  {"set": "C", "word": "operate", "type": "v", "ipa": "ˈɒpəreɪt", "meaning": "vận hành", "alt": ""},
+  {"set": "C", "word": "operation", "type": "n", "ipa": "ˌɒpərˈeɪʃən", "meaning": "sự vận hành", "alt": ""},
+  {"set": "C", "word": "operator", "type": "n", "ipa": "ˈɒpəreɪtər", "meaning": "người vận hành", "alt": ""},
+  {"set": "C", "word": "operational", "type": "adj", "ipa": "ˌɒpərˈeɪʃənəl", "meaning": "đang hoạt động", "alt": ""},
+  {"set": "C", "word": "perform", "type": "v", "ipa": "pəˈfɔːm", "meaning": "thực hiện, trình diễn", "alt": ""},
+  {"set": "C", "word": "performance", "type": "n", "ipa": "pəˈfɔːməns", "meaning": "kết quả, hiệu suất", "alt": ""},
+  {"set": "C", "word": "performer", "type": "n", "ipa": "pəˈfɔːmər", "meaning": "người biểu diễn", "alt": ""},
+  {"set": "C", "word": "personal", "type": "adj", "ipa": "ˈpɜːsənəl", "meaning": "cá nhân, riêng tư", "alt": ""},
+  {"set": "C", "word": "personalise", "type": "v", "ipa": "ˈpɜːsənəlaɪz", "meaning": "cá nhân hóa", "alt": ""},
+  {"set": "C", "word": "personalisation", "type": "n", "ipa": "ˌpɜːsənəlaɪˈzeɪʃən", "meaning": "sự cá nhân hóa", "alt": ""},
+  {"set": "C", "word": "personalised", "type": "adj", "ipa": "ˈpɜːsənəlaɪzd", "meaning": "được cá nhân hóa", "alt": ""},
+  {"set": "C", "word": "potential", "type": "adj/n", "ipa": "pəˈtenʃəl", "meaning": "tiềm năng", "alt": ""},
+  {"set": "C", "word": "potentially", "type": "adv", "ipa": "pəˈtenʃəli", "meaning": "có tiềm năng", "alt": ""},
+  {"set": "C", "word": "predict", "type": "v", "ipa": "prɪˈdɪkt", "meaning": "dự đoán", "alt": ""},
+  {"set": "C", "word": "prediction", "type": "n", "ipa": "prɪˈdɪkʃən", "meaning": "sự dự đoán", "alt": ""},
+  {"set": "C", "word": "predictable", "type": "adj", "ipa": "prɪˈdɪktəbəl", "meaning": "có thể dự đoán được", "alt": ""},
+  {"set": "C", "word": "unpredictable", "type": "adj", "ipa": "ˌʌnprɪˈdɪktəbəl", "meaning": "khó đoán", "alt": ""},
+  {"set": "C", "word": "proficient", "type": "adj", "ipa": "prəˈfɪʃənt", "meaning": "thành thạo", "alt": ""},
+  {"set": "C", "word": "proficiency", "type": "n", "ipa": "prəˈfɪʃənsi", "meaning": "sự thành thạo, trình độ", "alt": ""},
+  {"set": "C", "word": "programme", "type": "n/v", "ipa": "ˈprəʊɡræm", "meaning": "lập trình; chương trình", "alt": ""},
+  {"set": "C", "word": "programmer", "type": "n", "ipa": "ˈprəʊɡræmər", "meaning": "lập trình viên", "alt": ""},
+  {"set": "C", "word": "programming", "type": "n", "ipa": "ˈprəʊɡræmɪŋ", "meaning": "việc lập trình", "alt": ""},
+  {"set": "C", "word": "provoke", "type": "v", "ipa": "prəˈvəʊk", "meaning": "gây ra, kích thích", "alt": ""},
+  {"set": "C", "word": "provocation", "type": "n", "ipa": "ˌprɒvəˈkeɪʃən", "meaning": "sự khiêu khích", "alt": ""},
+  {"set": "C", "word": "provocative", "type": "adj", "ipa": "prəˈvɒkətɪv", "meaning": "mang tính khiêu khích", "alt": ""},
+  {"set": "C", "word": "qualify", "type": "v", "ipa": "ˈkwɒlɪfaɪ", "meaning": "đủ điều kiện", "alt": ""},
+  {"set": "C", "word": "qualification", "type": "n", "ipa": "ˌkwɒlɪfɪˈkeɪʃən", "meaning": "bằng cấp, năng lực", "alt": ""},
+  {"set": "C", "word": "qualified", "type": "adj", "ipa": "ˈkwɒlɪfaɪd", "meaning": "đủ trình độ", "alt": ""},
+  {"set": "C", "word": "unqualified", "type": "adj", "ipa": "ʌnˈkwɒlɪfaɪd", "meaning": "không đủ trình độ", "alt": ""},
+  {"set": "C", "word": "recognise", "type": "v", "ipa": "ˈrekəɡnaɪz", "meaning": "nhận ra, nhận diện", "alt": ""},
+  {"set": "C", "word": "recognition", "type": "n", "ipa": "ˌrekəɡˈnɪʃən", "meaning": "sự nhận diện", "alt": ""},
+  {"set": "C", "word": "recognisable", "type": "adj", "ipa": "ˈrekəɡnaɪzəbəl", "meaning": "có thể nhận ra được", "alt": ""},
+  {"set": "C", "word": "recommend", "type": "v", "ipa": "ˌrekəˈmend", "meaning": "đề xuất, giới thiệu", "alt": ""},
+  {"set": "C", "word": "recommendation", "type": "n", "ipa": "ˌrekəmenˈdeɪʃən", "meaning": "lời đề xuất, lời khuyên", "alt": ""},
+  {"set": "C", "word": "recommended", "type": "adj", "ipa": "ˌrekəˈmendɪd", "meaning": "được đề xuất", "alt": ""},
+  {"set": "C", "word": "remote", "type": "adj", "ipa": "rɪˈməʊt", "meaning": "từ xa, xa xôi", "alt": ""},
+  {"set": "C", "word": "remotely", "type": "adv", "ipa": "rɪˈməʊtli", "meaning": "từ xa", "alt": ""},
+  {"set": "C", "word": "respond", "type": "v", "ipa": "rɪˈspɒnd", "meaning": "phản hồi, đáp lại", "alt": ""},
+  {"set": "C", "word": "response", "type": "n", "ipa": "rɪˈspɒns", "meaning": "sự phản hồi", "alt": ""},
+  {"set": "C", "word": "responsive", "type": "adj", "ipa": "rɪˈspɒnsɪv", "meaning": "phản ứng nhanh", "alt": ""},
+  {"set": "C", "word": "robot", "type": "n", "ipa": "ˈrəʊbɒt", "meaning": "rô-bốt", "alt": ""},
+  {"set": "C", "word": "robotic", "type": "adj", "ipa": "rəʊˈbɒtɪk", "meaning": "thuộc rô-bốt", "alt": ""},
+  {"set": "C", "word": "robotics", "type": "n", "ipa": "rəʊˈbɒtɪks", "meaning": "ngành chế tạo rô-bốt", "alt": ""},
+  {"set": "C", "word": "science", "type": "n", "ipa": "ˈsaɪəns", "meaning": "khoa học", "alt": ""},
+  {"set": "C", "word": "scientist", "type": "n", "ipa": "ˈsaɪəntɪst", "meaning": "nhà khoa học", "alt": ""},
+  {"set": "C", "word": "scientific", "type": "adj", "ipa": "ˌsaɪənˈtɪfɪk", "meaning": "thuộc khoa học", "alt": ""},
+  {"set": "C", "word": "scientifically", "type": "adv", "ipa": "ˌsaɪənˈtɪfɪkəli", "meaning": "một cách khoa học", "alt": ""},
+  {"set": "C", "word": "stimulate", "type": "v", "ipa": "ˈstɪmjəleɪt", "meaning": "kích thích, khuyến khích", "alt": ""},
+  {"set": "C", "word": "stimulation", "type": "n", "ipa": "ˌstɪmjəˈleɪʃən", "meaning": "sự kích thích", "alt": ""},
+  {"set": "C", "word": "stimulus", "type": "n", "ipa": "ˈstɪmjələs", "meaning": "tác nhân kích thích", "alt": ""},
+  {"set": "C", "word": "technology", "type": "n", "ipa": "tekˈnɒlədʒi", "meaning": "công nghệ", "alt": ""},
+  {"set": "C", "word": "technological", "type": "adj", "ipa": "ˌteknəˈlɒdʒɪkəl", "meaning": "thuộc công nghệ", "alt": ""},
+  {"set": "C", "word": "technologically", "type": "adv", "ipa": "ˌteknəˈlɒdʒɪkəli", "meaning": "về mặt công nghệ", "alt": ""},
+  {"set": "C", "word": "tradition", "type": "n", "ipa": "trəˈdɪʃən", "meaning": "truyền thống", "alt": ""},
+  {"set": "C", "word": "traditional", "type": "adj", "ipa": "trəˈdɪʃənəl", "meaning": "truyền thống", "alt": ""},
+  {"set": "C", "word": "traditionally", "type": "adv", "ipa": "trəˈdɪʃənəli", "meaning": "theo truyền thống", "alt": ""},
+  {"set": "C", "word": "transport", "type": "n/v", "ipa": "ˈtrænspɔːt", "meaning": "vận chuyển; phương tiện giao thông", "alt": ""},
+  {"set": "C", "word": "transportation", "type": "n", "ipa": "ˌtrænspɔːˈteɪʃən", "meaning": "sự vận chuyển", "alt": ""},
+  {"set": "C", "word": "upgrade", "type": "n/v", "ipa": "ˌʌpˈɡreɪd", "meaning": "nâng cấp; sự nâng cấp", "alt": ""},
+  {"set": "C", "word": "upgraded", "type": "adj", "ipa": "ˌʌpˈɡreɪdɪd", "meaning": "đã được nâng cấp", "alt": ""},
+  {"set": "C", "word": "value", "type": "n/v", "ipa": "ˈvæljuː", "meaning": "giá trị; coi trọng", "alt": ""},
+  {"set": "C", "word": "valuable", "type": "adj", "ipa": "ˈvæljuəbəl", "meaning": "có giá trị", "alt": ""},
+  {"set": "C", "word": "invaluable", "type": "adj", "ipa": "ɪnˈvæljuəbəl", "meaning": "rất quý giá", "alt": ""},
+  {"set": "C", "word": "evaluate", "type": "v", "ipa": "ɪˈvæljueɪt", "meaning": "đánh giá", "alt": ""},
+  {"set": "C", "word": "virtual", "type": "adj", "ipa": "ˈvɜːtʃuəl", "meaning": "ảo", "alt": ""},
+  {"set": "C", "word": "virtually", "type": "adv", "ipa": "ˈvɜːtʃuəli", "meaning": "gần như; bằng phương thức ảo", "alt": ""},
+  {"set": "C", "word": "visual", "type": "adj", "ipa": "ˈvɪʒuəl", "meaning": "trực quan", "alt": ""},
+  {"set": "C", "word": "visually", "type": "adv", "ipa": "ˈvɪʒuəli", "meaning": "về mặt thị giác", "alt": ""},
+  {"set": "C", "word": "visualise", "type": "v", "ipa": "ˈvɪʒuəlaɪz", "meaning": "hình dung", "alt": ""},
+  {"set": "C", "word": "visualisation", "type": "n", "ipa": "ˌvɪʒuəlaɪˈzeɪʃən", "meaning": "sự trực quan hóa", "alt": ""}
+];
+
+/* ===== ỨNG DỤNG ===== */
+const KEY='vocab-u6-v1';
+const fresh=()=>({mode:'practice',practice:{},exam:{},done:{},stars:{},wrongWords:{},match:{ok:0,bad:0},typing:{ok:0,bad:0}});
+let S=fresh(), dark=matchMedia('(prefers-color-scheme: dark)').matches;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{});const t=localStorage.getItem(KEY+'-dark');if(t!==null)dark=t==='1'}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
+const CHAPTERS=[...new Set(QUESTIONS.map(q=>q.chapter))];
+let filter='all', view='quiz';
+
+const answers=()=>S[S.mode];
+const graded=q=>S.mode==='practice'?answers()[q.id]!==undefined:!!S.done[q.id];
+const status=q=>{const a=answers()[q.id];if(a===undefined)return'todo';if(!graded(q))return'picked';return a===q.answer?'right':'wrong'};
+const scope=()=>QUESTIONS.filter(q=>!$('#chapter').value||q.chapter===$('#chapter').value);
+
+function card(q){
+  const a=answers()[q.id], g=graded(q), st=!!S.stars[q.id];
+  const opts=q.options.map((o,i)=>{
+    let c='';if(g){if(i===q.answer)c='ok';else if(i===a)c='bad'}else if(i===a)c='sel';
+    const mark=c==='ok'?' ✓':c==='bad'?' ✗':'';
+    return `<button class="${c}" data-opt="${i}" aria-pressed="${i===a}" ${g?'disabled':''}><b>${'ABCD'[i]}.</b> ${esc(o)}${mark}</button>`}).join('');
+  const verdict=g?(a===undefined?'Chưa trả lời. ':a===q.answer?'Đúng! ':'Sai. '):'';
+  return `<article class="q" id="q-${q.id}" data-id="${q.id}">
+    <div class="meta"><span>Câu ${q.number} · ${esc(q.chapter)}</span><span class="starred">${st?'★':''}</span></div>
+    <p>${esc(q.question)}</p><div class="opts">${opts}</div>
+    ${g?`<div class="exp"><b>${verdict}</b>${esc(q.explanation)}</div>`:''}
+    <div class="row"><button data-act="redo" ${a===undefined||(S.mode==='exam'&&g)?'disabled':''}>Làm lại</button>
+    <button data-act="star" aria-pressed="${st}">${st?'★ Bỏ sao':'☆ Đánh dấu sao'}</button></div></article>`;
+}
+function renderList(){
+  const kw=$('#search').value.trim().toLowerCase();
+  const list=scope().filter(q=>{
+    if(filter==='todo'&&status(q)!=='todo')return false;
+    if((filter==='right'||filter==='wrong')&&status(q)!==filter)return false;
+    if(filter==='star'&&!S.stars[q.id])return false;
+    if(!kw)return true;
+    const num=kw.replace(/^câu\s*/,'');
+    if(/^\d+$/.test(num))return String(q.number)===num;
+    if(/^[a-d]\d+$/.test(num))return q.id.toLowerCase()===num;
+    return (q.question+' '+q.options.join(' ')+' '+(graded(q)?q.explanation:'')).toLowerCase().includes(kw);
+  });
+  $('#list').innerHTML=list.map(card).join('')||'<div class="panel">Không có câu nào phù hợp.</div>';
+  math($('#list'));
+}
+function renderStats(){
+  const qs=scope(), n=qs.length;
+  const c=s=>qs.filter(q=>status(q)===s).length;
+  const right=c('right'), wrong=c('wrong'), did=n-c('todo');
+  const hide=S.mode==='exam'&&!qs.some(q=>S.done[q.id]);
+  $('#stats').innerHTML=`<div class="track"><i style="width:${n?did/n*100:0}%"></i></div>
+  <div class="stats">
+    <div class="stat">Tiến độ<b>${did}/${n}</b></div>
+    <div class="stat">Đúng / Sai<b>${hide?'– / –':right+' / '+wrong}</b></div>
+    <div class="stat">Gắn sao<b>${qs.filter(q=>S.stars[q.id]).length}</b></div>
+    <div class="stat">Điểm (thang 10)<b>${hide||!n?'–':(right/n*10).toFixed(2)}</b>${hide?'':right+'/'+n+' câu đúng'}</div>
+  </div>`;
+  $$('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
+  $('#submit').hidden=S.mode!=='exam'||qs.every(q=>S.done[q.id]);
+  $('#retake').hidden=S.mode!=='exam'||!qs.some(q=>S.done[q.id]);
+}
+const refresh=()=>{renderStats();renderList()};
+
+$('#list').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const id=b.closest('.q').dataset.id, q=QUESTIONS.find(x=>x.id===id);
+  if(b.dataset.opt!==undefined){
+    if(graded(q))return;
+    answers()[id]=+b.dataset.opt;
+    if(S.mode==='practice'&&+b.dataset.opt!==q.answer)S.stars[id]=true;
+  }else if(b.dataset.act==='redo')delete answers()[id];
+  else{S.stars[id]?delete S.stars[id]:S.stars[id]=true}
+  save();renderStats();
+  const el=$('#q-'+id);el.outerHTML=card(q);math($('#q-'+id));
+};
+$$('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;save();refresh()});
+$('#submit').onclick=()=>{
+  const qs=scope(), left=qs.filter(q=>S.exam[q.id]===undefined).length;
+  if(!confirm(left?`Còn ${left} câu chưa làm. Vẫn nộp bài?`:'Nộp bài và chấm điểm?'))return;
+  qs.forEach(q=>S.done[q.id]=true);save();refresh();
+  const r=qs.filter(q=>S.exam[q.id]===q.answer).length;
+  alert(`Bạn đúng ${r}/${qs.length} câu. Điểm: ${(r/qs.length*10).toFixed(2)}`);
+};
+$('#retake').onclick=()=>{if(!confirm('Xóa bài thi của phần đang chọn để làm lại?'))return;scope().forEach(q=>{delete S.exam[q.id];delete S.done[q.id]});save();refresh()};
+$('#search').oninput=renderList;
+$('#chapter').innerHTML='<option value="">Tất cả các phần</option>'+CHAPTERS.map(c=>`<option>${esc(c)}</option>`).join('');
+$('#chapter').onchange=refresh;
+$('#filters').innerHTML=[['all','Tất cả'],['todo','Chưa làm'],['right','Làm đúng'],['wrong','Làm sai'],['star','Đánh dấu sao']].map(([k,v])=>`<button data-f="${k}" class="${k===filter?'on':''}">${v}</button>`).join('');
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));renderList()};
+$('#clearStar').onclick=()=>{if(!confirm('Xóa đáp án đã chọn của các câu gắn sao (chế độ hiện tại, phần đang chọn)?'))return;scope().forEach(q=>{if(S.stars[q.id]){delete answers()[q.id];if(S.mode==='exam')delete S.done[q.id]}});save();refresh()};
+$('#unstar').onclick=()=>{scope().forEach(q=>{if(status(q)==='right')delete S.stars[q.id]});save();refresh()};
+
+/* ----- Nối từ & Gõ từ ----- */
+const SETS={all:'Tất cả',A:'A. Từ vựng',B:'B. Cụm từ',C:'C. Họ từ',wrong:'Từ hay sai'};
+const pool=k=>VOCAB.filter(v=>k==='all'||(k==='wrong'?S.wrongWords[v.set+':'+v.word]:v.set===k));
+const setSelect=(k,keys)=>`<select id="set" aria-label="Chọn bộ từ">${keys.map(x=>`<option value="${x}" ${x===k?'selected':''}>${SETS[x]}</option>`).join('')}</select>`;
+const miss=v=>{S.wrongWords[v.set+':'+v.word]=true};
+
+let mSet='A', M=null;
+function newMatch(){
+  const items=[], words=new Set(), means=new Set();
+  for(const v of shuffle(pool(mSet))){
+    if(words.has(v.word)||means.has(v.meaning))continue;
+    words.add(v.word);means.add(v.meaning);items.push(v);if(items.length===6)break;
+  }
+  M={items,left:shuffle(items.map((_,i)=>i)),right:shuffle(items.map((_,i)=>i)),sel:null,found:0};
+  renderMatch();
+}
+function renderMatch(){
+  const col=(order,side,f)=>`<div>${order.map(i=>`<button data-side="${side}" data-i="${i}">${esc(M.items[i][f])}</button>`).join('')}</div>`;
+  $('#match').innerHTML=`<div class="row">${setSelect(mSet,Object.keys(SETS))}<button id="next">Bộ mới</button></div>
+  <p class="mute">Chọn một từ, rồi chọn nghĩa của nó. <span id="score"></span></p>
+  ${M.items.length?`<div class="match">${col(M.left,'w','word')}${col(M.right,'m','meaning')}</div>`:'<p>Chưa có từ nào trong bộ này.</p>'}
+  <div id="msg" role="status"></div>`;
+  matchScore();
+  $('#set').onchange=e=>{mSet=e.target.value;newMatch()};
+  $('#next').onclick=newMatch;
+}
+const matchScore=()=>$('#score').textContent=`Đúng ${S.match.ok} · Sai ${S.match.bad}`;
+$('#match').onclick=e=>{
+  const b=e.target.closest('button[data-side]');if(!b||b.disabled)return;
+  if(!M.sel||M.sel.dataset.side===b.dataset.side){M.sel?.classList.remove('on');M.sel=b;b.classList.add('on');return}
+  const a=M.sel;M.sel=null;a.classList.remove('on');
+  const v=M.items[a.dataset.i];
+  if(a.dataset.i===b.dataset.i){
+    [a,b].forEach(x=>{x.classList.add('ok');x.disabled=true});S.match.ok++;M.found++;delete S.wrongWords[v.set+':'+v.word];
+    $('#msg').textContent=M.found===M.items.length?'Hoàn thành! Bấm "Bộ mới" để chơi tiếp.':'Chính xác!';
+  }else{
+    S.match.bad++;miss(v);[a,b].forEach(x=>x.classList.add('bad'));setTimeout(()=>[a,b].forEach(x=>x.classList.remove('bad')),600);
+    $('#msg').textContent='Chưa đúng, thử lại.';
+  }
+  save();matchScore();
+};
+
+let tSet='A', T=null, queue=[];
+function nextWord(restart){
+  // các mục có sth/sb, dấu "/" hoặc ngoặc không phù hợp để gõ
+  if(restart||!queue.length)queue=shuffle(pool(tSet).filter(v=>!/[\/(=+]|\bs(th|b)\b|V-ing/.test(v.word)));
+  T={v:queue.pop(),hint:0,checked:false};renderType();
+}
+function renderType(){
+  const v=T.v;
+  $('#type').innerHTML=`<div class="row">${setSelect(tSet,Object.keys(SETS))}<span class="mute" id="score"></span></div>
+  ${v?`<div class="big">${esc(v.meaning)}</div><div class="mute">Loại từ: (${esc(v.type)})</div>
+  <form id="form" autocomplete="off"><p><input type="text" id="inp" placeholder="Gõ từ tiếng Anh rồi nhấn Enter" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Từ tiếng Anh"></p>
+  <div class="row"><button class="on" id="check">Kiểm tra</button><button type="button" id="hint">Gợi ý</button><button type="button" id="show">Xem đáp án</button><button type="button" id="next">Từ tiếp theo</button></div></form>`
+  :'<p>Chưa có từ nào trong bộ này.</p>'}
+  <div id="msg" role="status"></div>`;
+  typeScore();
+  $('#set').onchange=e=>{tSet=e.target.value;nextWord(true)};
+  if(!v)return;
+  const answer=()=>`${v.word}${v.ipa?' /'+v.ipa+'/':''}`;
+  const reveal=(text)=>{T.checked=true;$('#msg').textContent=text;$('#check').textContent='Tiếp tục →'};
+  $('#form').onsubmit=e=>{
+    e.preventDefault();
+    if(T.checked)return nextWord();
+    const norm=s=>s.toLowerCase().replace(/[-\s]+/g,' ').trim();
+    const x=norm($('#inp').value);if(!x)return;
+    // chấp nhận mọi từ cùng nghĩa, cùng loại trong dữ liệu
+    const ok=VOCAB.filter(w=>w.meaning===v.meaning&&w.type===v.type).concat(v).some(w=>[w.word,w.alt].filter(Boolean).some(s=>norm(s)===x));
+    if(ok){S.typing.ok++;delete S.wrongWords[v.set+':'+v.word];reveal('✓ Chính xác: '+answer())}
+    else{S.typing.bad++;miss(v);$('#msg').textContent='✗ Chưa đúng, thử lại hoặc bấm "Xem đáp án".'}
+    save();typeScore();
+  };
+  $('#hint').onclick=()=>{T.hint++;$('#msg').textContent='Gợi ý: '+[...v.word].map((c,i)=>i<T.hint||c===' '||c==='-'?c:'•').join('')};
+  $('#show').onclick=()=>{miss(v);save();reveal('Đáp án: '+answer()+(v.alt?' (= '+v.alt+')':''))};
+  $('#next').onclick=()=>nextWord();
+  $('#inp').focus({preventScroll:true});
+}
+const typeScore=()=>$('#score').textContent=`Đúng ${S.typing.ok} · Sai ${S.typing.bad}`;
+
+/* ----- Chung ----- */
+function show(v){
+  view=v;['quiz','match','type'].forEach(x=>$('#'+x).hidden=x!==v);
+  $$('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  if(v==='quiz')refresh();if(v==='match')newMatch();if(v==='type')nextWord(true);
+  scrollTo(0,0);
+}
+$$('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
+function applyTheme(){document.documentElement.dataset.theme=dark?'dark':'light';$('#theme').textContent=dark?'Giao diện sáng':'Giao diện tối'}
+$('#theme').onclick=()=>{dark=!dark;applyTheme();try{localStorage.setItem(KEY+'-dark',dark?'1':'0')}catch(e){}};
+$('#reset').onclick=()=>{if(!confirm('Xóa toàn bộ tiến độ và câu gắn sao?'))return;S=fresh();save();show(view)};
+$('#formulas').innerHTML=FORMULA_SECTIONS.map(s=>`<details><summary>${esc(s.title)}</summary><ul>${s.items.map(i=>`<li>${i}</li>`).join('')}</ul></details>`).join('');
+applyTheme();show('quiz');
+addEventListener('load',()=>{math($('#list'));math($('#formulas'))});
+</script>
+</body>
+</html>
